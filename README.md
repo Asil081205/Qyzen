@@ -39,12 +39,12 @@ website origin, for example
 Use comma-separated origins if the site has more than one production hostname.
 Keep the Gmail App Password only in Render's environment settings.
 
-After deploying, set `VITE_API_BASE_URL` to the Render service URL (for example
-`https://your-service.onrender.com`) in the Cloudflare site's **build**
-environment, then rebuild and redeploy the static site. This keeps the website
-on Cloudflare while sending API requests to Render. The API handlers are
-`api/contact.js` and `api/application.js`; `server.js` exposes them as a
-Render-compatible web service.
+The frontend currently targets `https://qyzen.onrender.com` by default. If the
+Render service URL changes, set `VITE_API_BASE_URL` to the new base URL in the
+Cloudflare site's **build** environment and rebuild/redeploy the static site.
+This keeps the website on Cloudflare while sending API requests to Render. The
+API handlers are `api/contact.js` and `api/application.js`; `server.js` exposes
+them as a Render-compatible web service.
 
 The local Vite development server continues to serve the API routes itself, so
 leave `VITE_API_BASE_URL` blank for local development.

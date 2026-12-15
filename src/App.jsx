@@ -27,7 +27,9 @@ import ctoPortrait from "../CTO.jpeg";
 import cooPortrait from "../COO.jpeg";
 import cmoPortrait from "../CMO.jpeg";
 
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "https://qyzen.onrender.com")
+  .trim()
+  .replace(/\/+$/, "");
 
 const services = [
   {

@@ -40,9 +40,10 @@ Set these Render environment variables:
   trailing slash. For the current site this is
   `https://qyzensoftwaresolutions.info-qyzen.workers.dev`.
 
-After the Render deployment is live, set `VITE_API_BASE_URL` to its service URL
-in the Cloudflare site's build environment and rebuild/redeploy the frontend.
-The browser will then call the Render API while visitors continue using the
+The frontend currently targets `https://qyzen.onrender.com` by default. If the
+Render URL changes, set `VITE_API_BASE_URL` to the new service URL in the
+Cloudflare site's build environment and rebuild/redeploy the frontend. The
+browser will then call the Render API while visitors continue using the
 Cloudflare website URL. Never put SMTP credentials in `VITE_` variables or in
 the frontend.
 
