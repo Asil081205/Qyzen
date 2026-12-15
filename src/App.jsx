@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, NavLink, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from "react-router-dom";
 import ProfileCard from "./ProfileCard.jsx";
 import healthcareGrowth from "./assets/community-healthcare-growth.jpeg";
 import healthcareCare from "./assets/community-healthcare-care.jpeg";
@@ -17,6 +17,7 @@ import digitalMarketingImage from "./assets/service-digital-marketing.png";
 import techConsultingImage from "./assets/service-tech-consulting.png";
 import skillDevelopmentImage from "./assets/service-skill-development.png";
 import qyzenLogo from "./assets/qyzen-logo-transparent.png";
+import ceiaoInfraLogo from "./assets/ceiao-infra-logo.png";
 import homeCareerDevelopment from "./assets/home-career-development.jpeg";
 import homeSoftwareEngineering from "./assets/home-software-engineering.jpeg";
 import homeCollaborativePlanning from "./assets/home-collaborative-planning.jpeg";
@@ -71,9 +72,13 @@ const services = [
 
 const collaborations = [
   {
+    slug: "ceiao-infra",
     name: "Ceiao Infra",
-    category: "Digital Marketing",
-    summary: "Qyzen collaborates with Ceiao Infra on digital marketing.",
+    category: "Collaborator",
+    image: ceiaoInfraLogo,
+    summary: "A Qyzen collaboration partner based in Kundrathur, Chennai.",
+    description: "The Google Maps listing places Ceiao Infra in Vazhuthalambedu, Kundrathur, within the Chennai Metropolitan Area, Tamil Nadu. Qyzen is pleased to collaborate with the company.",
+    location: "Vazhuthalambedu, Kundrathur, Chennai Metropolitan Area, Tamil Nadu, India",
     url: "https://www.google.com/maps/place/Ceiao+Infra/@12.9861284,80.0940607,17.36z/data=!4m6!3m5!1s0x3a528b495fae9c7f:0x8af74b7da95c0f6b!8m2!3d12.9844932!4d80.0939881!16s%2Fg%2F11p7bg9829?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   },
 ];
@@ -489,6 +494,7 @@ function SiteLayout() {
     <Route path="/services" element={<ServicesPage />} />
     <Route path="/about" element={<AboutPage />} />
     <Route path="/team" element={<TeamPage />} />
+    <Route path="/collaborations/:slug" element={<CollaborationDetailPage />} />
     <Route path="/collaborations" element={<CollaborationsPage />} />
     <Route path="/contact" element={<ContactPage />} />
     <Route path="/careers" element={<CareersPage />} />
@@ -518,7 +524,7 @@ function CollaborationsPage() {
     <PageIntro eyebrow="WORKING TOGETHER" title="Our Collaborations" description="We work alongside organizations to bring focused digital services and shared ideas to life." />
     <section className="section section--white">
       <div className="container">
-        <SectionHeading eyebrow="DIGITAL MARKETING" title="Our partner" description="A dedicated space to recognize the organizations collaborating with Qyzen." />
+        <SectionHeading eyebrow="OUR COLLABORATORS" title="Our partner" description="A dedicated space to recognize the organizations collaborating with Qyzen." />
         <CollaborationCards />
       </div>
     </section>
@@ -529,12 +535,47 @@ function CollaborationsPage() {
 function CollaborationCards() {
   return <div className="collaboration-grid">
     {collaborations.map((collaboration) => <article className="collaboration-card" key={collaboration.name}>
-      <span className="collaboration-card__category">{collaboration.category}</span>
-      <h2>{collaboration.name}</h2>
-      <p>{collaboration.summary}</p>
-      <a className="text-link" href={collaboration.url} target="_blank" rel="noreferrer">View on Google Maps <span aria-hidden="true">↗</span></a>
+      <Link className="collaboration-card__link" to={`/collaborations/${collaboration.slug}`}>
+        <img className="collaboration-card__logo" src={collaboration.image} alt={`${collaboration.name} logo`} loading="lazy" />
+        <span className="collaboration-card__category">{collaboration.category}</span>
+        <h2>{collaboration.name}</h2>
+        <p>{collaboration.summary}</p>
+        <span className="text-link">View company details <span aria-hidden="true">↗</span></span>
+      </Link>
     </article>)}
   </div>;
+}
+
+function CollaborationDetailPage() {
+  const { slug } = useParams();
+  const collaboration = collaborations.find((item) => item.slug === slug);
+
+  if (!collaboration) return <NotFoundPage />;
+
+  return <>
+    <PageMeta title={collaboration.name} description={`Learn about ${collaboration.name}, a Qyzen collaboration partner.`} />
+    <PageIntro eyebrow="COLLABORATION PARTNER" title={collaboration.name} description={collaboration.summary} />
+    <section className="section section--white">
+      <div className="container collaboration-detail">
+        <div className="collaboration-detail__visual">
+          <img src={collaboration.image} alt={`${collaboration.name} logo`} />
+        </div>
+        <div className="collaboration-detail__content">
+          <p className="eyebrow">ABOUT THE COMPANY</p>
+          <h2>{collaboration.name}</h2>
+          <p>{collaboration.description}</p>
+          <dl className="collaboration-detail__facts">
+            <div><dt>Location</dt><dd>{collaboration.location}</dd></div>
+            <div><dt>Relationship</dt><dd>Qyzen collaboration partner</dd></div>
+          </dl>
+          <div className="collaboration-detail__actions">
+            <a className="button button--primary" href={collaboration.url} target="_blank" rel="noreferrer">View on Google Maps <span aria-hidden="true">↗</span></a>
+            <Link className="text-link" to="/collaborations">Back to Collaborations <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  </>;
 }
 
 function CTASection({ title = "Have an idea? Let's build something great together.", description = "Tell us what you’re working on. We’d love to explore how we can help.", button = "Get In Touch" }) {
