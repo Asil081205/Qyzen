@@ -8,6 +8,10 @@ const fieldLimits = {
   phone: 40,
   company: 120,
   service: 120,
+  serviceFocus: 120,
+  timeline: 80,
+  projectUrl: 2048,
+  source: 100,
   budget: 80,
   teamMember: 100,
   message: 5000,
@@ -43,6 +47,17 @@ function readField(body, field, limit) {
   return trimmed.length <= limit ? trimmed : null;
 }
 
+function isHttpUrl(value) {
+  if (!value) return true;
+
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 export default async function contactHandler(req, res) {
   if (req.method !== "POST") {
     return respond(res, 405, { error: "Method not allowed." });
@@ -75,6 +90,9 @@ export default async function contactHandler(req, res) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
     return respond(res, 400, { error: "Enter a valid email address." });
   }
+  if (!isHttpUrl(fields.projectUrl)) {
+    return respond(res, 400, { error: "The website or product link must be a valid HTTP or HTTPS URL." });
+  }
 
   const smtpUser = process.env.SMTP_USER?.trim();
   const appPassword = process.env.SMTP_APP_PASSWORD?.replace(/\s/g, "");
@@ -91,7 +109,11 @@ export default async function contactHandler(req, res) {
     `Phone: ${fields.phone || "Not provided"}`,
     `Company: ${fields.company || "Not provided"}`,
     `Service: ${fields.service || "Not specified"}`,
+    `Service focus: ${fields.serviceFocus || "Not provided"}`,
+    `Preferred start: ${fields.timeline || "Not provided"}`,
+    `Website or product: ${fields.projectUrl || "Not provided"}`,
     `Project budget: ${fields.budget || "Not provided"}`,
+    `How they heard about Qyzen: ${fields.source || "Not provided"}`,
     fields.teamMember ? `Team member: ${fields.teamMember}` : "",
     "",
     "Message:",

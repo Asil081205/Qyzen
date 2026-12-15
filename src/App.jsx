@@ -151,6 +151,137 @@ const contactServiceOptions = [
   ...contactInquiryTopics.map((topic) => topic.value),
   "Other",
 ];
+const projectServiceOptions = services.map((service) => service.title);
+
+const howDidYouHearOptions = [
+  "Google or another search engine",
+  "Social media",
+  "Friend or colleague",
+  "Existing Qyzen client",
+  "Other",
+];
+
+const projectTimelineOptions = [
+  "As soon as possible",
+  "Within 1 month",
+  "Within 1–3 months",
+  "More than 3 months",
+  "Just exploring",
+];
+
+const serviceEnquiryConfig = {
+  "Web Development": {
+    pageTitle: "Start your web project.",
+    pageDescription: "Tell us what you want your website or web application to do, and we’ll help you plan the next step.",
+    sidebarTitle: "A clear brief starts a useful website.",
+    sidebarDescription: "Share your goals, audience, and any existing site or tools so we can understand what you need.",
+    sidebarPoints: [
+      "The kind of website or web app you need.",
+      "Who will use it and what they should be able to do.",
+      "Any existing site, platform, or target launch date.",
+    ],
+    title: "Let’s shape your web project.",
+    description: "Choose the closest project type, then share your requirements and preferred timing.",
+    points: ["Tell us about the audience and key features.", "Include an existing website link if you have one.", "Share your ideal launch window."],
+    formTitle: "Tell us about your website project.",
+    formDescription: "Your answers help us understand the website or web app you have in mind.",
+    focusLabel: "What do you need built?",
+    focusOptions: ["Business website", "E-commerce website", "Web application", "Website redesign", "Other"],
+    detailsLabel: "Website / web app requirements",
+    messagePlaceholder: "What should the website or web app help people do?",
+    budgetLabel: "Project budget (optional)",
+    includeProjectUrl: true,
+  },
+  "App Development": {
+    pageTitle: "Let’s plan your app.",
+    pageDescription: "Tell us about the app idea, who it is for, and which devices or platforms you want to support.",
+    sidebarTitle: "Start with the problem your app solves.",
+    sidebarDescription: "A little context about your users and the app’s essential features helps us guide the conversation.",
+    sidebarPoints: [
+      "The people who will use the app and their needs.",
+      "The platforms or devices you want to support.",
+      "The features that matter most for a first release.",
+    ],
+    title: "Tell us about your app idea.",
+    description: "Select the platform you have in mind and describe the main features or user experience.",
+    points: ["Share whether you need iOS, Android, or both.", "Describe the core features and users.", "Tell us about any existing app or service to connect."],
+    formTitle: "Share your app requirements.",
+    formDescription: "We’ll use these details to understand your target platforms and app goals.",
+    focusLabel: "Target platform",
+    focusOptions: ["iOS", "Android", "iOS and Android", "Cross-platform app", "Not sure yet"],
+    detailsLabel: "App idea and key features",
+    messagePlaceholder: "What should the app help users do?",
+    budgetLabel: "Project budget (optional)",
+    includeProjectUrl: true,
+  },
+  "Digital Marketing": {
+    pageTitle: "Grow your digital presence.",
+    pageDescription: "Tell us about your audience, marketing goals, and the channels you want to improve.",
+    sidebarTitle: "Good marketing starts with clear goals.",
+    sidebarDescription: "Share what you want to achieve and what you have already tried so we can focus the discussion.",
+    sidebarPoints: [
+      "Your business, audience, and current online presence.",
+      "The goals you want to prioritize.",
+      "Any channels or campaigns you already use.",
+    ],
+    title: "What would you like to grow?",
+    description: "Choose the area you want help with and tell us what success would look like for your business.",
+    points: ["Describe your target audience and offer.", "Share your priority channels or campaign goals.", "Include a website or social profile link if available."],
+    formTitle: "Tell us about your marketing goals.",
+    formDescription: "These details help us understand the channels and outcomes that matter to you.",
+    focusLabel: "What would you like help with?",
+    focusOptions: ["SEO", "Social media", "Paid advertising", "Content strategy", "Analytics and lead generation", "Multiple areas"],
+    detailsLabel: "Marketing goals and audience",
+    messagePlaceholder: "What would you like your digital marketing to achieve?",
+    budgetLabel: "Marketing budget (optional)",
+    includeProjectUrl: true,
+  },
+  "Tech Consulting": {
+    pageTitle: "Get clear technical guidance.",
+    pageDescription: "Tell us about the systems, technical decisions, or challenges you would like help with.",
+    sidebarTitle: "Bring us the question you need to solve.",
+    sidebarDescription: "Share the current setup, constraints, and outcome you are aiming for.",
+    sidebarPoints: [
+      "The system, platform, or technical decision involved.",
+      "What is not working or what you want to improve.",
+      "Any deadlines, constraints, or existing documentation.",
+    ],
+    title: "What technical challenge can we help with?",
+    description: "Choose the area that best fits your needs, then add the context our team should know.",
+    points: ["Describe your current system or architecture.", "Share reliability, security, or performance concerns.", "Tell us what a successful outcome looks like."],
+    formTitle: "Describe your consulting needs.",
+    formDescription: "A few details about your current technology and goals will help us prepare.",
+    focusLabel: "Area of support",
+    focusOptions: ["Technology strategy", "Architecture review", "Cloud planning", "Security", "Performance", "Other"],
+    detailsLabel: "Systems and technical requirements",
+    messagePlaceholder: "What technical question or challenge would you like to discuss?",
+    budgetLabel: "Engagement budget (optional)",
+    includeProjectUrl: false,
+  },
+  "Skill Development": {
+    pageTitle: "Find the right learning path.",
+    pageDescription: "Tell us what you want to learn, your current experience, and the kind of support you are looking for.",
+    sidebarTitle: "Learning works best when it fits your goals.",
+    sidebarDescription: "Share your interests and experience so we can discuss suitable learning options.",
+    sidebarPoints: [
+      "The technology or skill area you want to learn.",
+      "Your current experience and learning goals.",
+      "Your preferred format or timing, if known.",
+    ],
+    title: "What would you like to learn?",
+    description: "Choose a learning area and tell us what you hope to be able to do next.",
+    points: ["Share your current experience level.", "Tell us whether you prefer guided learning or project practice.", "Include your preferred start window."],
+    formTitle: "Tell us about your learning goals.",
+    formDescription: "We’ll use your interests and experience to guide you toward a suitable learning path.",
+    focusLabel: "Learning area",
+    focusOptions: ["Web development", "App development", "Python", "AI and machine learning", "Data analytics", "Digital marketing", "UI/UX design", "Other"],
+    detailsLabel: "Experience and learning goals",
+    messagePlaceholder: "What would you like to learn, and what experience do you already have?",
+    budgetLabel: "Training budget (optional)",
+    hideBudget: true,
+    includeProjectUrl: false,
+  },
+};
 
 const contactGuidance = {
   "Join the Team": {
@@ -496,6 +627,7 @@ function SiteLayout() {
     <Route path="/team" element={<TeamPage />} />
     <Route path="/collaborations/:slug" element={<CollaborationDetailPage />} />
     <Route path="/collaborations" element={<CollaborationsPage />} />
+    <Route path="/project-enquiry" element={<ContactPage standalone />} />
     <Route path="/contact" element={<ContactPage />} />
     <Route path="/careers" element={<CareersPage />} />
     <Route path="/careers/jobs" element={<JobsPage />} />
@@ -578,8 +710,8 @@ function CollaborationDetailPage() {
   </>;
 }
 
-function CTASection({ title = "Have an idea? Let's build something great together.", description = "Tell us what you’re working on. We’d love to explore how we can help.", button = "Get In Touch" }) {
-  return <section className="cta-section"><div className="container cta-section__inner"><div><p className="eyebrow eyebrow--light">LET'S MAKE IT HAPPEN</p><h2>{title}</h2><p>{description}</p></div><Link className="button button--light" to="/contact">{button}<span aria-hidden="true">↗</span></Link></div></section>;
+function CTASection({ title = "Have an idea? Let's build something great together.", description = "Tell us what you’re working on. We’d love to explore how we can help.", button = "Get In Touch", to = "/contact" }) {
+  return <section className="cta-section"><div className="container cta-section__inner"><div><p className="eyebrow eyebrow--light">LET'S MAKE IT HAPPEN</p><h2>{title}</h2><p>{description}</p></div><Link className="button button--light" to={to}>{button}<span aria-hidden="true">↗</span></Link></div></section>;
 }
 
 function InsightsPage() {
@@ -845,7 +977,6 @@ function HomePage() {
           <button type="button" aria-label="Previous slide" onClick={() => setActiveSlide((current) => (current - 1 + homeSlides.length) % homeSlides.length)}>&lt;</button>
           <button type="button" aria-label="Next slide" onClick={() => setActiveSlide((current) => (current + 1) % homeSlides.length)}>&gt;</button>
         </div>
-        <p className="home-carousel__counter" aria-hidden="true">{String(activeSlide + 1).padStart(2, "0")} <span>/</span> {String(homeSlides.length).padStart(2, "0")}</p>
       </div>
     </section>
     <section className="section section--white"><div className="container about-home"><div><p className="eyebrow">WHO WE ARE</p><h2>Technology with a clear purpose.</h2><p>Qyzen is a technology-driven software solutions company dedicated to building innovative digital experiences. We combine creativity, technology, and strategic thinking to develop solutions that help businesses grow and individuals achieve their potential.</p><Link className="text-link" to="/about">More about Qyzen <span>↗</span></Link><div className="home-audiences"><h3>Who we work with</h3><div><span>Startups with a new idea</span><span>Businesses ready to grow</span><span>People building technology skills</span></div></div></div><div className="about-home__aside"><span className="aside-index">01 / OUR APPROACH</span><p>Great digital products begin with understanding. We bring people, design, and engineering together to turn ambitious ideas into useful, lasting outcomes.</p><p>We keep the process collaborative, explain technical choices in plain language, and focus on work that serves a clear purpose.</p><div className="metrics"><div><b>05</b><span>Core capabilities</span></div><div><b>01</b><span>Collaborative team</span></div><div><b>∞</b><span>Room to grow</span></div></div></div></div></section>
@@ -870,10 +1001,10 @@ function ServicesPage() {
         <h2>{service.title}</h2>
         <p>{service.short}</p>
         <ul className="service-detail__highlights">{service.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-        <Link className="button button--primary button--small" to={`/contact?service=${encodeURIComponent(service.title)}`}>{service.cta} <span>↗</span></Link>
+        <Link className="button button--primary button--small" to={`/project-enquiry?service=${encodeURIComponent(service.title)}`}>{service.cta} <span>↗</span></Link>
       </div>
     </article>)}</div></section>
-    <CTASection title="Ready to move your idea forward?" description="Share a little about your goals and we’ll start with a conversation." button="Start Your Project" />
+    <CTASection title="Ready to move your idea forward?" description="Share a little about your goals and we’ll start with a conversation." button="Start Your Project" to="/project-enquiry" />
   </>;
 }
 
@@ -922,55 +1053,66 @@ function TeamPage() {
   </>;
 }
 
-function ContactPage() {
+function ContactPage({ standalone = false }) {
   const [searchParams] = useSearchParams();
   const selectedMember = searchParams.get("member") || "";
   const selectedService = searchParams.get("service") || "";
   const initialService = contactServiceOptions.includes(selectedService) ? selectedService : "";
-  const [selectedTopic, setSelectedTopic] = useState(initialService);
+  const initialProjectService = projectServiceOptions.includes(selectedService) ? selectedService : "";
+  const initialTopic = standalone ? initialProjectService : initialService;
+  const [selectedTopic, setSelectedTopic] = useState(initialTopic);
   const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const guidance = contactGuidance[selectedTopic] || {
-    pageTitle: "Let's make something meaningful.",
-    pageDescription: "Have a project in mind or looking for the right technology partner? We'd love to hear from you.",
-    sidebarTitle: "Good things start with a conversation.",
-    sidebarDescription: "Tell us what you’re working on and we’ll get back to you as soon as we can.",
-    sidebarListTitle: "A helpful first message includes",
-    sidebarPoints: [
+  const currentTopic = standalone ? (initialProjectService || selectedTopic) : selectedTopic;
+  const serviceConfig = serviceEnquiryConfig[currentTopic];
+  const guidance = contactGuidance[currentTopic] || {
+    pageTitle: serviceConfig?.pageTitle || (standalone ? "Tell us about your project." : "Let's make something meaningful."),
+    pageDescription: serviceConfig?.pageDescription || (standalone
+      ? "Choose a service and share a few details so our team can understand your project."
+      : "Have a project in mind or looking for the right technology partner? We'd love to hear from you."),
+    sidebarTitle: serviceConfig?.sidebarTitle || "Good things start with a conversation.",
+    sidebarDescription: serviceConfig?.sidebarDescription || "Tell us what you’re working on and we’ll get back to you as soon as we can.",
+    sidebarListTitle: serviceConfig ? "A helpful enquiry includes" : "A helpful first message includes",
+    sidebarPoints: serviceConfig?.sidebarPoints || [
       "The challenge or opportunity you have in mind.",
       "Your goals, audience, and preferred timeline.",
       "Any existing product, platform, or constraints.",
     ],
-    eyebrow: selectedTopic ? "SERVICE ENQUIRY" : "GENERAL ENQUIRY",
-    title: selectedTopic ? `Let’s talk about ${selectedTopic.toLowerCase()}.` : "A few details help us guide you.",
-    description: selectedTopic
+    eyebrow: currentTopic ? "SERVICE ENQUIRY" : "GENERAL ENQUIRY",
+    title: serviceConfig?.title || (currentTopic ? `Let’s talk about ${currentTopic.toLowerCase()}.` : "A few details help us guide you."),
+    description: serviceConfig?.description || (currentTopic
       ? "Share your goals, audience, preferred timeline, and any requirements or constraints you already know."
-      : "Choose the topic that best fits your message. You can include your goals, timeline, and any useful context below.",
-    points: [
+      : "Choose the topic that best fits your message. You can include your goals, timeline, and any useful context below."),
+    points: serviceConfig?.points || [
       "Describe what you’d like to achieve and who it’s for.",
       "Share any requirements, existing tools, or constraints.",
       "Include your preferred timeline if you have one in mind.",
     ],
-    formTitle: selectedTopic ? `Tell us about your ${selectedTopic.toLowerCase()} needs.` : "Tell us a little about your project.",
-    formDescription: "A few details will help us understand your enquiry and point you in the right direction.",
-    messagePlaceholder: "Tell us what you have in mind...",
-    link: selectedTopic ? "Explore our services" : "",
+    formTitle: serviceConfig?.formTitle || (standalone ? "Share your project details." : currentTopic ? `Tell us about your ${currentTopic.toLowerCase()} needs.` : "Tell us a little about your project."),
+    formDescription: serviceConfig?.formDescription || (standalone
+      ? "Choose a service, then tell us what you would like to achieve."
+      : "A few details will help us understand your enquiry and point you in the right direction."),
+    detailsLabel: serviceConfig?.detailsLabel || "Your message",
+    messagePlaceholder: serviceConfig?.messagePlaceholder || "Tell us what you have in mind...",
+    link: currentTopic ? "Explore our services" : "",
     href: "/services",
   };
-  const isCareerInquiry = selectedTopic === "Join the Team";
-  const isCommunityInquiry = selectedTopic === "Our Community";
-  const hideBudget = isCareerInquiry || isCommunityInquiry || selectedTopic === "General Inquiry";
+  const isCareerInquiry = currentTopic === "Join the Team";
+  const isCommunityInquiry = currentTopic === "Our Community";
+  const hideBudget = isCareerInquiry || isCommunityInquiry || currentTopic === "General Inquiry" || serviceConfig?.hideBudget;
   const organizationLabel = isCareerInquiry
     ? "College / institution (optional)"
     : isCommunityInquiry
       ? "Organization / community (optional)"
-      : selectedTopic === "General Inquiry"
+      : currentTopic === "General Inquiry"
         ? "Company / organization (optional)"
         : "Company name (optional)";
 
   useEffect(() => {
-    setSelectedTopic(initialService);
-  }, [initialService]);
+    setSelectedTopic(initialTopic);
+  }, [initialTopic]);
+
+  if (standalone && selectedService && !initialProjectService) return <NotFoundPage />;
 
   async function submitContact(event) {
     event.preventDefault();
@@ -994,6 +1136,7 @@ function ContactPage() {
       }
       setStatus(result.message);
       formElement.reset();
+      setSelectedTopic(initialService);
     } catch {
       setStatus("We couldn't reach the email service. Please try again or email info.qyzen@gmail.com.");
     } finally {
@@ -1002,11 +1145,11 @@ function ContactPage() {
   }
 
   return <>
-    <PageMeta title="Contact" description="Get in touch with Qyzen Software Solutions in Chennai to discuss a project, service, or partnership." />
-    <PageIntro eyebrow="LET'S CONNECT" title={guidance.pageTitle} description={guidance.pageDescription} />
+    <PageMeta title={standalone ? `${currentTopic || "Project"} enquiry` : "Contact"} description={standalone ? guidance.pageDescription : "Get in touch with Qyzen Software Solutions in Chennai to discuss a project, service, or partnership."} />
+    <PageIntro eyebrow={standalone ? currentTopic ? `SERVICE ENQUIRY / ${currentTopic.toUpperCase()}` : "PROJECT ENQUIRY" : "LET'S CONNECT"} title={guidance.pageTitle} description={guidance.pageDescription} />
     <section className="section section--white">
-      <div className="container contact-layout">
-        <aside className="contact-details">
+      <div className={`container ${standalone ? "service-enquiry-layout" : "contact-layout"}`}>
+        {!standalone && <aside className="contact-details">
           <p className="eyebrow">TALK TO OUR TEAM</p>
           <h2>{guidance.sidebarTitle}</h2>
           <p>{guidance.sidebarDescription}</p>
@@ -1018,11 +1161,12 @@ function ContactPage() {
           <a className="contact-item" href="https://www.instagram.com/qyzenofficiall" target="_blank" rel="noreferrer"><span>◎</span><div><small>Instagram</small><b>@qyzenofficiall</b></div><i>↗</i></a>
           <div className="contact-item"><span>⌖</span><div><small>Location</small><b>Chennai, Tamil Nadu, India</b></div></div>
           <div className="map-frame"><iframe title="Map showing Chennai, Tamil Nadu, India" src="https://maps.google.com/maps?q=Chennai%2C%20Tamil%20Nadu%2C%20India&t=&z=11&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
-        </aside>
-        <div className="form-panel">
+        </aside>}
+        <div className={`form-panel${standalone ? " form-panel--standalone" : ""}`}>
           <p className="eyebrow">SEND US A MESSAGE</p>
           <h2>{guidance.formTitle}</h2>
           <p className="form-description">{guidance.formDescription}</p>
+          {standalone && <Link className="text-link" to="/services">Back to services <span>↗</span></Link>}
           <form onSubmit={submitContact}>
             <div className="form-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabIndex="-1" autoComplete="off" /></label></div>
             <div className="form-row">
@@ -1035,21 +1179,31 @@ function ContactPage() {
               <Field label={organizationLabel} name="company" autoComplete="organization" />
             </div>
             <div className={`form-row${hideBudget ? " form-row--single" : ""}`}>
-              <SelectField key={initialService} label="Service or reason for contacting us" name="service" initialValue={initialService} options={contactServiceOptions} onChange={(event) => setSelectedTopic(event.target.value)} />
-              {!hideBudget && <Field label="Project budget (optional)" name="budget" placeholder="e.g. ₹1,00,000 – ₹3,00,000" />}
+              {standalone && initialProjectService
+                ? <Field label="Service selected" name="service" defaultValue={currentTopic} readOnly />
+                : <SelectField key={standalone ? "project-service" : initialService} label={standalone ? "Service" : "Service or reason for contacting us"} name="service" initialValue={initialTopic} options={standalone ? projectServiceOptions : contactServiceOptions} onChange={(event) => setSelectedTopic(event.target.value)} required={standalone} />}
+              {!hideBudget && <Field label={serviceConfig?.budgetLabel || "Project budget (optional)"} name="budget" placeholder="e.g. ₹1,00,000 – ₹3,00,000" />}
             </div>
-            <div className="contact-guidance" aria-live="polite">
+            {serviceConfig && <>
+              <div className="form-row">
+                <SelectField key={`${currentTopic}-focus`} label={serviceConfig.focusLabel} name="serviceFocus" options={serviceConfig.focusOptions} placeholder="Choose an area" required />
+                <SelectField key={`${currentTopic}-timeline`} label="Preferred start" name="timeline" options={projectTimelineOptions} placeholder="Choose a timeframe" />
+              </div>
+              {serviceConfig.includeProjectUrl && <Field label="Current website or product link (optional)" name="projectUrl" type="url" placeholder="https://" />}
+            </>}
+            <SelectField label="How did you hear about us? (optional)" name="source" options={howDidYouHearOptions} />
+            {!standalone && <div className="contact-guidance" aria-live="polite">
               <p className="eyebrow">{guidance.eyebrow}</p>
               <h3>{guidance.title}</h3>
               <p>{guidance.description}</p>
               <ul>{guidance.points.map((point) => <li key={point}>{point}</li>)}</ul>
               {guidance.link && <Link className="text-link" to={guidance.href}>{guidance.link} <span>↗</span></Link>}
-            </div>
+            </div>}
             <label className="field">
-              <span>Your message</span>
+              <span>{guidance.detailsLabel || (isCareerInquiry ? "Career interests and experience" : isCommunityInquiry ? "Your community idea" : "Your message")}</span>
               <textarea name="message" rows="5" required defaultValue={selectedMember ? `I would like to connect with ${selectedMember}.\n\n` : ""} placeholder={guidance.messagePlaceholder} />
             </label>
-            <button className="button button--primary" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send Message"} <span>↗</span></button>
+            <button className="button button--primary" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending…" : standalone || serviceConfig ? "Send Project Enquiry" : "Send Message"} <span>↗</span></button>
             <p className="form-note">Your message will be sent securely to info.qyzen@gmail.com. This website does not store form submissions.</p>
             {status && <p className="form-status" role="status">{status}</p>}
           </form>
@@ -1082,35 +1236,104 @@ function JobsPage() {
   </>;
 }
 
+const maximumResumeSizeBytes = 3 * 1024 * 1024;
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        reject(new Error("We couldn't read your resume. Please choose the file again."));
+        return;
+      }
+
+      const separator = reader.result.indexOf(",");
+      if (separator === -1) {
+        reject(new Error("We couldn't read your resume. Please choose the file again."));
+        return;
+      }
+
+      resolve(reader.result.slice(separator + 1));
+    };
+    reader.onerror = () => reject(new Error("We couldn't read your resume. Please choose the file again."));
+    reader.readAsDataURL(file);
+  });
+}
+
 function JobApplicationPage() {
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const roleTitle = searchParams.get("role");
   const role = sampleRoles.find((sampleRole) => sampleRole.title === roleTitle);
 
   if (!role) return <NotFoundPage />;
 
-  function submitApplication(event) {
+  async function submitApplication(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const selectedFile = form.get("resume");
-    const subject = `Qyzen job application — ${role.title}`;
-    const body = [
-      `Role: ${role.title}`,
-      `Name: ${form.get("fullName")}`,
-      `Email: ${form.get("email")}`,
-      `Phone: ${form.get("phone")}`,
-      `Portfolio: ${form.get("portfolio") || "Not provided"}`,
-      `LinkedIn: ${form.get("linkedin") || "Not provided"}`,
-      `Resume filename: ${selectedFile && selectedFile.name ? selectedFile.name : "Not attached"}`,
-      "",
-      "Why I am interested in this role:",
-      form.get("motivation"),
-      "",
-      "Please attach the selected resume file before sending this email.",
-    ].join("\n");
-    window.location.href = `mailto:info.qyzen@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("Your email app should open with the application details. Attach your selected resume there and send the email; this website does not upload or store it.");
+    setStatus("");
+
+    if (!(selectedFile instanceof File) || selectedFile.size === 0) {
+      setStatus("Please select your resume before submitting.");
+      return;
+    }
+
+    if (selectedFile.size > maximumResumeSizeBytes) {
+      setStatus("Your resume must be 3 MB or smaller.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/application", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          applicationType: "job",
+          website: form.get("website"),
+          fullName: form.get("fullName"),
+          email: form.get("email"),
+          phone: form.get("phone"),
+          location: form.get("location"),
+          role: role.title,
+          portfolio: form.get("portfolio"),
+          linkedin: form.get("linkedin"),
+          availabilityDate: form.get("availabilityDate"),
+          source: form.get("source"),
+          motivation: form.get("motivation"),
+          coverLetter: form.get("coverLetter"),
+          resume: {
+            filename: selectedFile.name,
+            mimeType: selectedFile.type,
+            contentBase64: await readFileAsBase64(selectedFile),
+          },
+        }),
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        setStatus("The application service is unavailable on this site. Please email info.qyzen@gmail.com.");
+        return;
+      }
+
+      if (!response.ok) {
+        setStatus(result.error || "We couldn't submit your application. Please try again.");
+        return;
+      }
+
+      setStatus(result.message || "Your application has been sent to Qyzen.");
+      formElement.reset();
+    } catch (error) {
+      setStatus(error instanceof Error
+        ? error.message
+        : "We couldn't reach the application service. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return <>
@@ -1132,20 +1355,29 @@ function JobApplicationPage() {
         <div className="form-panel">
           <p className="eyebrow">APPLICATION OF INTEREST</p>
           <h2>Tell us about yourself.</h2>
-          <p className="form-description">The selected role is included below. Your information is prepared in an email for you to review before sending.</p>
+          <p className="form-description">The selected role is included below. Submit your details and resume directly to the Qyzen hiring team.</p>
           <form onSubmit={submitApplication}>
+            <div className="form-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabIndex="-1" autoComplete="off" /></label></div>
             <Field label="Full name" name="fullName" required autoComplete="name" />
-            <Field label="Email address" name="email" type="email" required autoComplete="email" />
-            <Field label="Phone number" name="phone" type="tel" required autoComplete="tel" />
+            <div className="form-row">
+              <Field label="Email address" name="email" type="email" required autoComplete="email" />
+              <Field label="Phone number" name="phone" type="tel" required autoComplete="tel" />
+            </div>
+            <Field label="Current location (city, country) (optional)" name="location" autoComplete="address-level2" />
             <Field label="Applying for" name="role" required defaultValue={role.title} readOnly />
             <div className="form-row">
               <Field label="Portfolio URL (optional)" name="portfolio" type="url" placeholder="https://" />
               <Field label="LinkedIn URL (optional)" name="linkedin" type="url" placeholder="https://" />
             </div>
-            <label className="field"><span>Resume <small>PDF or Word document</small></span><input type="file" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required /></label>
-            <label className="field"><span>Why are you interested in this role? <b>*</b></span><textarea name="motivation" rows="5" required placeholder="Share relevant experience, skills, and what you hope to contribute..." /></label>
-            <button className="button button--primary" type="submit">Continue with Application <span>↗</span></button>
-            <p className="form-note">Your email app will open with the details. Attach your resume before sending; this website does not upload, store, or submit the application.</p>
+            <div className="form-row">
+              <SelectField label="How did you hear about us? (optional)" name="source" options={howDidYouHearOptions} />
+              <Field label="Available start date (optional)" name="availabilityDate" type="date" />
+            </div>
+            <label className="field"><span>Resume <small>PDF or Word document, max 3 MB</small></span><input type="file" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required /></label>
+            <label className="field"><span>Why are you interested in this role? <b>*</b></span><textarea name="motivation" rows="4" required placeholder="Share relevant experience, skills, and what you hope to contribute..." /></label>
+            <label className="field"><span>Cover letter (optional)</span><textarea name="coverLetter" rows="5" placeholder="Add a cover letter or any additional context for the Qyzen hiring team..." /></label>
+            <button className="button button--primary" type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : "Submit Application"} <span>↗</span></button>
+            <p className="form-note">Your application and resume will be emailed to info.qyzen@gmail.com. This website does not store application submissions.</p>
             {status && <p className="form-status" role="status">{status}</p>}
           </form>
         </div>
@@ -1156,33 +1388,103 @@ function JobApplicationPage() {
 
 function InternshipsPage() {
   const [status, setStatus] = useState("");
-  function submitApplication(event) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function submitApplication(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const selectedFile = form.get("resume");
-    const subject = `Qyzen internship application — ${form.get("domain")}`;
-    const body = [
-      `Name: ${form.get("fullName")}`,
-      `Email: ${form.get("email")}`,
-      `Phone: ${form.get("phone")}`,
-      `College / Institution: ${form.get("college")}`,
-      `Interested domain: ${form.get("domain")}`,
-      `Resume filename: ${selectedFile && selectedFile.name ? selectedFile.name : "Not attached"}`,
-      "",
-      "Why I want to join Qyzen:",
-      form.get("reason"),
-      "",
-      "Please attach the selected resume file before sending this email.",
-    ].join("\n");
-    window.location.href = `mailto:info.qyzen@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("Your email app should open with the application details. Attach your selected resume there and send the email; the website does not upload or store it.");
+    setStatus("");
+
+    if (!(selectedFile instanceof File) || selectedFile.size === 0) {
+      setStatus("Please select your resume before submitting.");
+      return;
+    }
+
+    if (selectedFile.size > maximumResumeSizeBytes) {
+      setStatus("Your resume must be 3 MB or smaller.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/application", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          applicationType: "internship",
+          website: form.get("website"),
+          fullName: form.get("fullName"),
+          email: form.get("email"),
+          phone: form.get("phone"),
+          college: form.get("college"),
+          domain: form.get("domain"),
+          motivation: form.get("reason"),
+          resume: {
+            filename: selectedFile.name,
+            mimeType: selectedFile.type,
+            contentBase64: await readFileAsBase64(selectedFile),
+          },
+        }),
+      });
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        setStatus("The application service is unavailable on this site. Please email info.qyzen@gmail.com.");
+        return;
+      }
+
+      if (!response.ok) {
+        setStatus(result.error || "We couldn't submit your internship application. Please try again.");
+        return;
+      }
+
+      setStatus(result.message || "Your internship application has been sent to Qyzen.");
+      formElement.reset();
+    } catch (error) {
+      setStatus(error instanceof Error
+        ? error.message
+        : "We couldn't reach the application service. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
+
   return <>
     <PageMeta title="Internship Opportunities" description="Learn about Qyzen internship domains, hands-on learning, eligibility, and how to apply." />
     <PageIntro eyebrow="CAREERS / INTERNSHIPS" title="Learn by building real things." description="Our internship programs are designed to provide aspiring professionals with practical industry exposure, hands-on project experience, and opportunities to develop real-world technical skills." />
     <section className="section section--white"><div className="container internship-overview"><div><p className="eyebrow">THE EXPERIENCE</p><h2>Practical learning, supported by a team.</h2><p>Interns develop skills through guided learning, project-based work, and mentorship. Program scope, format, and availability are discussed individually; submitting an enquiry does not guarantee a placement.</p><h3>Available domains</h3><div className="domain-list">{internshipDomains.map((domain) => <span key={domain}>{domain}</span>)}</div></div><div className="learning-list"><h3>What you can expect</h3>{[["01", "Project-based learning", "Contribute to practical work and build a portfolio of experience."], ["02", "Mentorship", "Learn with technical guidance and regular feedback."], ["03", "Industry-relevant skills", "Explore tools and workflows used in modern teams."], ["04", "Skill development", "Practice communication, collaboration, and problem-solving."]].map(([number, title, text]) => <article key={number}><span>{number}</span><div><h4>{title}</h4><p>{text}</p></div></article>)}</div></div></section>
     <section className="section section--soft"><div className="container internship-outcomes"><div><p className="eyebrow">WHAT YOU CAN PRACTISE</p><h2>Build skills you can carry forward.</h2><p>Depending on the domain and project, an internship can help you practise the habits behind good work—not just learn tools.</p></div><div className="internship-outcomes__grid"><article><span>01</span><h3>Technical foundations</h3><p>Apply core concepts, work with relevant tools, and learn to investigate problems.</p></article><article><span>02</span><h3>Project practice</h3><p>Break tasks into steps, document decisions, test work, and incorporate feedback.</p></article><article><span>03</span><h3>Team communication</h3><p>Share progress clearly, ask useful questions, and collaborate on solutions.</p></article><article><span>04</span><h3>Career confidence</h3><p>Reflect on your strengths and describe the work and skills you have practised.</p></article></div></div></section>
-    <section className="section section--soft"><div className="container internship-bottom"><div><p className="eyebrow">ELIGIBILITY & PROCESS</p><h2>Start with your curiosity.</h2><p>Students and aspiring professionals with an interest in technology, design, analytics, or marketing are welcome to enquire. Share your interests and current experience; our team will follow up about fit and availability.</p><ol><li>Submit the application form with your chosen domain.</li><li>Our team reviews your details and resume.</li><li>We contact suitable applicants about next steps.</li></ol></div><div className="form-panel"><p className="eyebrow">APPLY FOR AN INTERNSHIP</p><h2>Tell us about yourself.</h2><form onSubmit={submitApplication}><Field label="Full name" name="fullName" required autoComplete="name" /><Field label="Email address" name="email" type="email" required autoComplete="email" /><Field label="Phone number" name="phone" type="tel" required autoComplete="tel" /><Field label="College / Institution" name="college" required autoComplete="organization" /><SelectField label="Interested internship domain" name="domain" required options={internshipDomains} placeholder="Choose a domain" /><label className="field"><span>Resume upload <small>PDF or Word document</small></span><input type="file" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required /></label><label className="field"><span>Why do you want to join Qyzen?</span><textarea name="reason" rows="4" required placeholder="Share what you hope to learn and contribute..." /></label><button className="button button--primary" type="submit">Prepare Application Email <span>↗</span></button><p className="form-note">Your email app will open with the details. Attach your resume before sending; this website does not upload, store, or submit the application.</p>{status && <p className="form-status" role="status">{status}</p>}</form></div></div></section>
+    <section className="section section--soft">
+      <div className="container internship-bottom">
+        <div>
+          <p className="eyebrow">ELIGIBILITY & PROCESS</p>
+          <h2>Start with your curiosity.</h2>
+          <p>Students and aspiring professionals with an interest in technology, design, analytics, or marketing are welcome to enquire. Share your interests and current experience; our team will follow up about fit and availability.</p>
+          <ol><li>Submit the application form with your chosen domain.</li><li>Our team reviews your details and resume.</li><li>We contact suitable applicants about next steps.</li></ol>
+        </div>
+        <div className="form-panel">
+          <p className="eyebrow">APPLY FOR AN INTERNSHIP</p>
+          <h2>Tell us about yourself.</h2>
+          <form onSubmit={submitApplication}>
+            <div className="form-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabIndex="-1" autoComplete="off" /></label></div>
+            <Field label="Full name" name="fullName" required autoComplete="name" />
+            <Field label="Email address" name="email" type="email" required autoComplete="email" />
+            <Field label="Phone number" name="phone" type="tel" required autoComplete="tel" />
+            <Field label="College / Institution" name="college" required autoComplete="organization" />
+            <SelectField label="Interested internship domain" name="domain" required options={internshipDomains} placeholder="Choose a domain" />
+            <label className="field"><span>Resume upload <small>PDF, DOC, or DOCX; max 3 MB</small></span><input type="file" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required /></label>
+            <label className="field"><span>Why do you want to join Qyzen? <b>*</b></span><textarea name="reason" rows="4" required placeholder="Share what you hope to learn and contribute..." /></label>
+            <button className="button button--primary" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send Internship Application"} <span>↗</span></button>
+            <p className="form-note">Your application and resume will be emailed to info.qyzen@gmail.com. This website does not store application submissions.</p>
+            {status && <p className="form-status" role="status">{status}</p>}
+          </form>
+        </div>
+      </div>
+    </section>
   </>;
 }
 

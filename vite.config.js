@@ -1,8 +1,12 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import applicationHandler from "./api/application.js";
 import contactHandler from "./api/contact.js";
 
-const maximumRequestBytes = 16 * 1024;
+const apiEndpoints = {
+  "/api/contact": { handler: contactHandler, maximumRequestBytes: 16 * 1024 },
+  "/api/application": { handler: applicationHandler, maximumRequestBytes: 4.5 * 1024 * 1024 },
+};
 
 function respond(res, status, payload) {
   res.statusCode = status;
@@ -16,10 +20,11 @@ function contactApi() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const pathname = new URL(req.url || "/", "http://localhost").pathname;
-        if (pathname !== "/api/contact") return next();
+        const endpoint = apiEndpoints[pathname];
+        if (!endpoint) return next();
 
         if (req.method !== "POST") {
-          return contactHandler(req, res);
+          return endpoint.handler(req, res);
         }
 
         let size = 0;
@@ -28,7 +33,7 @@ function contactApi() {
 
         req.on("data", (chunk) => {
           size += chunk.length;
-          if (size > maximumRequestBytes) {
+          if (size > endpoint.maximumRequestBytes) {
             tooLarge = true;
             chunks.length = 0;
           } else if (!tooLarge) {
@@ -47,7 +52,7 @@ function contactApi() {
             return respond(res, 400, { error: "A valid JSON request body is required." });
           }
 
-          await contactHandler(req, res);
+          await endpoint.handler(req, res);
         });
       });
     },
