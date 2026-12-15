@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">Digital skills opening new pathways</title>
+  <rect width="900" height="600" fill="#eef2f1"/>
+  <circle cx="705" cy="144" r="76" fill="#e0e9e5"/>
+  <path d="M98 492h708" stroke="#d5dedb" stroke-width="5"/>
+  <path d="M160 492h155v-66h132v-67h132v-66h132v-67h104" fill="none" stroke="#b8cbc3" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/>
+  <rect x="200" y="247" width="263" height="172" rx="13" fill="#263640"/>
+  <rect x="215" y="263" width="233" height="137" rx="7" fill="#fff"/>
+  <rect x="237" y="285" width="103" height="10" rx="5" fill="#7f9a98"/>
+  <rect x="237" y="307" width="182" height="8" rx="4" fill="#d6e0dc"/>
+  <rect x="237" y="325" width="158" height="8" rx="4" fill="#d6e0dc"/>
+  <rect x="237" y="353" width="71" height="27" rx="6" fill="#c95638"/>
+  <path d="M170 420h322l-25 23H194z" fill="#9aa9a5"/>
+  <path d="M561 470c-8-48 10-83 50-83 41 0 59 35 51 83l-8 42h-84z" fill="#d4a47f"/>
+  <path d="M553 460c-4-48 15-76 58-76 33 0 51 25 50 62-14-15-32-23-52-23-20 0-38 12-56 37z" fill="#263640"/>
+  <path d="M562 505c-31 11-47 34-53 70l-10 48h145l-12-52c-7-32-24-53-52-66z" fill="#c95638"/>
+  <circle cx="612" cy="452" r="4" fill="#263640"/>
+  <path d="M628 276l26 26 49-58" fill="none" stroke="#c95638" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <circle cx="694" cy="244" r="55" fill="none" stroke="#d2dfda" stroke-width="5"/>
+  <rect x="102" y="159" width="108" height="56" rx="10" fill="#fff" stroke="#dce3e1" stroke-width="3"/>
+  <path d="M126 187h60m-60 13h40" stroke="#7f9a98" stroke-linecap="round" stroke-width="6"/>
+</svg>

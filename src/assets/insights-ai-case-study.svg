@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" rx="18" fill="#F2F4F5"/>
+  <rect x="74" y="67" width="652" height="386" rx="18" fill="#fff" stroke="#DCE2E5" stroke-width="2"/>
+  <text x="108" y="112" fill="#65737B" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.7">A RESPONSIBLE AI WORKFLOW</text>
+  <rect x="108" y="143" width="584" height="1" fill="#E6EAEC"/>
+  <rect x="108" y="176" width="145" height="202" rx="12" fill="#F6F7F8" stroke="#E1E6E8"/>
+  <rect x="129" y="198" width="40" height="40" rx="10" fill="#EAD6CF"/>
+  <path d="M141 218h16m-8-8v16" stroke="#B65337" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="129" y="270" fill="#273640" font-family="Arial,sans-serif" font-size="15" font-weight="700">Input</text>
+  <rect x="129" y="285" width="93" height="6" rx="3" fill="#BFC8CC"/>
+  <rect x="129" y="300" width="75" height="6" rx="3" fill="#D4DADD"/>
+  <rect x="129" y="330" width="58" height="22" rx="11" fill="#fff" stroke="#DCE2E5"/>
+  <text x="158" y="345" text-anchor="middle" fill="#64727A" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".5">REQUEST</text>
+  <path d="M262 277h38" stroke="#B6C0C4" stroke-width="2"/>
+  <path d="m294 271 8 6-8 6" stroke="#B6C0C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="310" y="176" width="180" height="202" rx="12" fill="#17212B"/>
+  <circle cx="400" cy="240" r="35" fill="#D56645"/>
+  <path d="M400 219v10m0 22v10m-22-21h9m26 0h9m-37-15 7 7m16 16 7 7m0-30-7 7m-16 16-7 7" stroke="#FBE8E2" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="400" y="246" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="17" font-weight="700">AI</text>
+  <text x="400" y="302" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="700">Assist, don't decide</text>
+  <text x="400" y="325" text-anchor="middle" fill="#CBD2D6" font-family="Arial,sans-serif" font-size="10">Suggest a category</text>
+  <text x="400" y="342" text-anchor="middle" fill="#CBD2D6" font-family="Arial,sans-serif" font-size="10">and draft for review</text>
+  <path d="M498 277h38" stroke="#B6C0C4" stroke-width="2"/>
+  <path d="m530 271 8 6-8 6" stroke="#B6C0C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="546" y="176" width="146" height="202" rx="12" fill="#F6F7F8" stroke="#E1E6E8"/>
+  <circle cx="573" cy="218" r="20" fill="#EAD6CF"/>
+  <path d="m565 218 6 6 11-13" stroke="#B65337" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="567" y="270" fill="#273640" font-family="Arial,sans-serif" font-size="15" font-weight="700">Human review</text>
+  <rect x="567" y="285" width="94" height="6" rx="3" fill="#BFC8CC"/>
+  <rect x="567" y="300" width="74" height="6" rx="3" fill="#D4DADD"/>
+  <rect x="567" y="330" width="91" height="22" rx="11" fill="#FBEDE8"/>
+  <text x="612" y="345" text-anchor="middle" fill="#A64A31" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".5">STAFF CHECK</text>
+  <text x="108" y="420" fill="#64727A" font-family="Arial,sans-serif" font-size="11">People stay accountable for the final response.</text>
+</svg>

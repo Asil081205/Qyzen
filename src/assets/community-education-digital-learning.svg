@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">Digital tools supporting a learning journey</title>
+  <rect width="900" height="600" fill="#eef1f2"/>
+  <circle cx="747" cy="122" r="58" fill="#e1e9e7"/>
+  <rect x="102" y="96" width="696" height="382" rx="22" fill="#fff" stroke="#dce3e5" stroke-width="4"/>
+  <rect x="102" y="96" width="696" height="58" rx="21" fill="#263640"/>
+  <circle cx="138" cy="125" r="7" fill="#c95638"/>
+  <circle cx="162" cy="125" r="7" fill="#8fa59d"/>
+  <circle cx="186" cy="125" r="7" fill="#dce4e1"/>
+  <rect x="137" y="186" width="185" height="252" rx="13" fill="#edf2f0"/>
+  <circle cx="229" cy="243" r="41" fill="#d6e4de"/>
+  <path d="M212 244l13 13 24-29" fill="none" stroke="#698a80" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <rect x="170" y="306" width="119" height="12" rx="6" fill="#859f96"/>
+  <rect x="163" y="334" width="133" height="8" rx="4" fill="#cbd7d2"/>
+  <rect x="163" y="354" width="118" height="8" rx="4" fill="#cbd7d2"/>
+  <rect x="168" y="382" width="120" height="34" rx="7" fill="#c95638"/>
+  <rect x="356" y="188" width="404" height="23" rx="11" fill="#263640"/>
+  <rect x="356" y="228" width="366" height="9" rx="4" fill="#d3dcda"/>
+  <rect x="356" y="249" width="329" height="9" rx="4" fill="#d3dcda"/>
+  <rect x="356" y="290" width="190" height="116" rx="12" fill="#e5eeea"/>
+  <path d="M379 365l38-43 31 26 39-42 38 59z" fill="#91aaa0"/>
+  <circle cx="424" cy="319" r="10" fill="#c95638"/>
+  <rect x="568" y="290" width="190" height="116" rx="12" fill="#f4ece8"/>
+  <rect x="592" y="316" width="143" height="10" rx="5" fill="#c95638"/>
+  <rect x="592" y="339" width="124" height="8" rx="4" fill="#d8c8c0"/>
+  <rect x="592" y="359" width="136" height="8" rx="4" fill="#d8c8c0"/>
+  <rect x="592" y="379" width="101" height="8" rx="4" fill="#d8c8c0"/>
+  <path d="M169 478v41m562-41v41" stroke="#b7c3c0" stroke-linecap="round" stroke-width="13"/>
+  <rect x="248" y="491" width="409" height="17" rx="8" fill="#cbd4d2"/>
+  <rect x="315" y="415" width="271" height="14" rx="7" fill="#fff"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">A collaborative digital skills workshop</title>
+  <rect width="900" height="600" fill="#f2f1ee"/>
+  <rect x="64" y="72" width="772" height="398" rx="18" fill="#fff" stroke="#e2e2de" stroke-width="4"/>
+  <rect x="96" y="103" width="246" height="176" rx="11" fill="#e7eeeb"/>
+  <rect x="121" y="127" width="158" height="13" rx="6" fill="#78928a"/>
+  <rect x="121" y="156" width="190" height="9" rx="4" fill="#c6d3ce"/>
+  <rect x="121" y="176" width="173" height="9" rx="4" fill="#c6d3ce"/>
+  <rect x="121" y="207" width="91" height="42" rx="7" fill="#c95638"/>
+  <path d="M93 472h716" stroke="#d9dcd8" stroke-width="6"/>
+  <path d="M219 467v72m478-72v72" stroke="#b7c1bc" stroke-linecap="round" stroke-width="15"/>
+  <rect x="346" y="391" width="210" height="17" rx="8" fill="#263640"/>
+  <path d="M371 408l-21 76m188-76 21 76" stroke="#263640" stroke-linecap="round" stroke-width="11"/>
+  <rect x="400" y="330" width="121" height="61" rx="7" fill="#dce8e4"/>
+  <rect x="409" y="339" width="103" height="42" rx="4" fill="#263640"/>
+  <path d="M433 360l13 11 22-24" fill="none" stroke="#9db9ad" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M398 332c-8-43 8-77 44-77 34 0 50 34 42 77l-8 34h-69z" fill="#9f694d"/>
+  <path d="M394 325c-5-42 11-68 44-68 28 0 44 20 44 56-13-15-29-23-44-23-16 0-30 11-44 35z" fill="#263640"/>
+  <path d="M400 361c-24 10-39 30-45 62l-8 45h115l-9-48c-6-29-19-49-43-59z" fill="#c95638"/>
+  <path d="M596 319c-7-44 10-75 45-75 36 0 53 31 46 75l-8 37h-74z" fill="#d4a47f"/>
+  <path d="M589 311c-2-45 15-70 51-70 31 0 48 24 48 58-14-13-29-20-46-20-18 0-34 10-53 32z" fill="#485d66"/>
+  <path d="M595 357c-28 10-42 31-48 64l-9 48h133l-11-53c-7-29-21-49-46-58z" fill="#7f9a98"/>
+  <circle cx="635" cy="305" r="4" fill="#263640"/>
+  <rect x="568" y="420" width="132" height="11" rx="5" fill="#66827a"/>
+  <path d="M269 344c-5-34 7-59 35-59 29 0 41 25 36 59l-6 28h-59z" fill="#a96f51"/>
+  <path d="M265 338c-2-34 10-55 38-55 25 0 38 18 38 46-11-10-23-16-37-16-14 0-26 8-39 25z" fill="#263640"/>
+  <path d="M270 374c-24 9-35 26-40 54l-7 41h112l-9-45c-5-25-18-42-40-50z" fill="#d5b78f"/>
+</svg>

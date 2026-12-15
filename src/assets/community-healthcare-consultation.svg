@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">A community health conversation</title>
+  <rect width="900" height="600" fill="#eef2f1"/>
+  <circle cx="744" cy="111" r="52" fill="#dce8e4"/>
+  <rect x="68" y="72" width="270" height="238" rx="14" fill="#fff" stroke="#d7e0dd" stroke-width="4"/>
+  <path d="M92 101h222M92 132h222" stroke="#e6ece9" stroke-width="8"/>
+  <rect x="108" y="164" width="88" height="112" rx="8" fill="#dce8e4"/>
+  <path d="M145 190v60m-24-30h48" stroke="#698a80" stroke-linecap="round" stroke-width="12"/>
+  <rect x="212" y="166" width="98" height="11" rx="5" fill="#d9e0df"/>
+  <rect x="212" y="190" width="78" height="9" rx="4" fill="#e4e9e7"/>
+  <rect x="212" y="212" width="88" height="9" rx="4" fill="#e4e9e7"/>
+  <path d="M102 440h696" stroke="#d5ddda" stroke-width="5"/>
+  <rect x="255" y="366" width="410" height="28" rx="14" fill="#b9cbc5"/>
+  <path d="M290 394v126m340-126v126" stroke="#8fa59d" stroke-linecap="round" stroke-width="16"/>
+  <path d="M313 280c-9-56 14-99 61-99 46 0 70 43 60 99l-9 49H322z" fill="#d4a47f"/>
+  <path d="M315 268c-8-50 13-87 58-87 44 0 66 37 58 87l-8 39h-97z" fill="#263640"/>
+  <path d="M329 298c-31 13-53 40-59 83l-12 73h179l-14-79c-7-39-29-64-59-77z" fill="#7f9a98"/>
+  <path d="M382 318l35 87-41 22-38-88" fill="#fff"/>
+  <circle cx="373" cy="252" r="4" fill="#263640"/>
+  <path d="M544 292c-7-48 12-84 54-84s61 36 54 84l-8 41h-91z" fill="#9f694d"/>
+  <path d="M539 285c-5-51 17-81 59-81 35 0 59 23 59 63-14-15-33-24-54-25-20 1-41 12-64 43z" fill="#263640"/>
+  <path d="M554 327c-34 12-53 39-60 78l-12 72h171l-13-77c-7-38-28-63-59-75z" fill="#c95638"/>
+  <path d="M533 397h123" stroke="#a9432a" stroke-width="7"/>
+  <circle cx="582" cy="256" r="4" fill="#263640"/>
+  <rect x="410" y="350" width="103" height="15" rx="7" fill="#f3f5f4"/>
+  <rect x="435" y="317" width="53" height="40" rx="7" fill="#fff" stroke="#d7e0dd" stroke-width="3"/>
+  <path d="M461 326v22m-11-11h22" stroke="#c95638" stroke-linecap="round" stroke-width="5"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">Accessible community health information</title>
+  <rect width="900" height="600" fill="#f2f4f5"/>
+  <circle cx="141" cy="116" r="46" fill="#e3e9e8"/>
+  <circle cx="754" cy="479" r="69" fill="#e8e2dc"/>
+  <rect x="176" y="78" width="548" height="422" rx="23" fill="#fff" stroke="#dce3e4" stroke-width="5"/>
+  <rect x="176" y="78" width="548" height="59" rx="22" fill="#263640"/>
+  <circle cx="210" cy="107" r="7" fill="#c95638"/>
+  <circle cx="234" cy="107" r="7" fill="#879b99"/>
+  <circle cx="258" cy="107" r="7" fill="#dce4e1"/>
+  <rect x="218" y="174" width="170" height="287" rx="13" fill="#edf2f0"/>
+  <circle cx="303" cy="231" r="44" fill="#d9e6e1"/>
+  <path d="M303 206v50m-25-25h50" stroke="#698a80" stroke-linecap="round" stroke-width="10"/>
+  <rect x="250" y="300" width="105" height="11" rx="5" fill="#8ca29a"/>
+  <rect x="241" y="326" width="124" height="8" rx="4" fill="#c8d3cf"/>
+  <rect x="241" y="345" width="112" height="8" rx="4" fill="#c8d3cf"/>
+  <rect x="246" y="384" width="113" height="43" rx="8" fill="#c95638"/>
+  <rect x="424" y="178" width="243" height="18" rx="9" fill="#263640"/>
+  <rect x="424" y="214" width="215" height="9" rx="4" fill="#d4dcda"/>
+  <rect x="424" y="234" width="228" height="9" rx="4" fill="#d4dcda"/>
+  <rect x="424" y="278" width="242" height="76" rx="12" fill="#f7f8f8" stroke="#e2e8e6" stroke-width="3"/>
+  <circle cx="459" cy="316" r="19" fill="#dce8e4"/>
+  <path d="M451 316l6 6 12-14" fill="none" stroke="#698a80" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="492" y="297" width="147" height="9" rx="4" fill="#8ca29a"/>
+  <rect x="492" y="317" width="121" height="8" rx="4" fill="#d4dcda"/>
+  <rect x="424" y="376" width="242" height="68" rx="11" fill="#f7f8f8" stroke="#e2e8e6" stroke-width="3"/>
+  <circle cx="459" cy="410" r="18" fill="#f1e4df"/>
+  <path d="M450 410h18m-9-9v18" stroke="#c95638" stroke-linecap="round" stroke-width="4"/>
+  <rect x="492" y="394" width="139" height="9" rx="4" fill="#8ca29a"/>
+  <rect x="492" y="413" width="119" height="8" rx="4" fill="#d4dcda"/>
+</svg>
