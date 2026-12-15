@@ -1,6 +1,9 @@
-import nodemailer from "nodemailer";
+import {
+  getGmailApiFailureMessage,
+  isGmailApiConfigured,
+  sendGmailMessage,
+} from "./gmail.js";
 
-const recipient = "info.qyzen@gmail.com";
 const fieldLimits = {
   firstName: 80,
   lastName: 80,
@@ -94,11 +97,9 @@ export default async function contactHandler(req, res) {
     return respond(res, 400, { error: "The website or product link must be a valid HTTP or HTTPS URL." });
   }
 
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const appPassword = process.env.SMTP_APP_PASSWORD?.replace(/\s/g, "");
-  if (!smtpUser || !appPassword) {
+  if (!isGmailApiConfigured()) {
     return respond(res, 503, {
-      error: "Email sending is not configured. Set SMTP_USER and SMTP_APP_PASSWORD on the server.",
+      error: "Email sending is not configured. Set GMAIL_OAUTH_CLIENT_ID, GMAIL_OAUTH_CLIENT_SECRET, and GMAIL_OAUTH_REFRESH_TOKEN on the server.",
     });
   }
 
@@ -121,15 +122,8 @@ export default async function contactHandler(req, res) {
   ].filter(Boolean).join("\n");
 
   try {
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      auth: { user: smtpUser, pass: appPassword },
-    });
-    await transporter.sendMail({
-      from: { name: "Qyzen Website", address: smtpUser },
-      to: recipient,
+    await sendGmailMessage({
+      senderName: "Qyzen Website",
       replyTo: fields.email,
       subject: "Website enquiry",
       text: message,
@@ -138,16 +132,13 @@ export default async function contactHandler(req, res) {
   } catch (error) {
     console.error(
       "Contact email delivery failed:",
-      error instanceof Error ? error.message : "Unknown SMTP error",
+      error instanceof Error ? error.message : "Unknown Gmail API error",
     );
-    const authenticationFailed = typeof error === "object"
-      && error !== null
-      && (("code" in error && error.code === "EAUTH")
-        || ("responseCode" in error && error.responseCode === 535));
     return respond(res, 502, {
-      error: authenticationFailed
-        ? "Gmail rejected the SMTP credentials. Check SMTP_USER and use an App Password generated for that same account."
-        : "We couldn't send your message. Please try again or email info.qyzen@gmail.com.",
+      error: getGmailApiFailureMessage(
+        error,
+        "We couldn't send your message. Please try again or email info.qyzen@gmail.com.",
+      ),
     });
   }
 }

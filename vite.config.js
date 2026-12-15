@@ -60,7 +60,7 @@ function contactApi() {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "SMTP_");
+  const env = loadEnv(mode, process.cwd(), "GMAIL_");
   for (const [key, value] of Object.entries(env)) {
     if (!process.env[key]) process.env[key] = value;
   }

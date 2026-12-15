@@ -1,6 +1,9 @@
-import nodemailer from "nodemailer";
+import {
+  getGmailApiFailureMessage,
+  isGmailApiConfigured,
+  sendGmailMessage,
+} from "./gmail.js";
 
-const recipient = "info.qyzen@gmail.com";
 const maximumResumeBytes = 3 * 1024 * 1024;
 const resumeTypes = {
   ".pdf": "application/pdf",
@@ -160,11 +163,9 @@ export default async function applicationHandler(req, res) {
     return respond(res, resume.status || 400, { error: resume.error });
   }
 
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const appPassword = process.env.SMTP_APP_PASSWORD?.replace(/\s/g, "");
-  if (!smtpUser || !appPassword) {
+  if (!isGmailApiConfigured()) {
     return respond(res, 503, {
-      error: "Email sending is not configured. Set SMTP_USER and SMTP_APP_PASSWORD on the server.",
+      error: "Email sending is not configured. Set GMAIL_OAUTH_CLIENT_ID, GMAIL_OAUTH_CLIENT_SECRET, and GMAIL_OAUTH_REFRESH_TOKEN on the server.",
     });
   }
 
@@ -201,23 +202,16 @@ export default async function applicationHandler(req, res) {
     ].join("\n");
 
   try {
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      auth: { user: smtpUser, pass: appPassword },
-    });
-    await transporter.sendMail({
-      from: { name: "Qyzen Careers", address: smtpUser },
-      to: recipient,
+      await sendGmailMessage({
+        senderName: "Qyzen Careers",
       replyTo: fields.email,
       subject: isInternship ? "Internship application" : `Job application — ${fields.role}`,
       text: message,
-      attachments: [{
+        attachment: {
         filename: resume.filename,
         content: resume.content,
         contentType: resume.contentType,
-      }],
+        },
     });
     return respond(res, 200, {
       message: isInternship
@@ -227,16 +221,13 @@ export default async function applicationHandler(req, res) {
   } catch (error) {
     console.error(
       "Application email delivery failed:",
-      error instanceof Error ? error.message : "Unknown SMTP error",
+      error instanceof Error ? error.message : "Unknown Gmail API error",
     );
-    const authenticationFailed = typeof error === "object"
-      && error !== null
-      && (("code" in error && error.code === "EAUTH")
-        || ("responseCode" in error && error.responseCode === 535));
     return respond(res, 502, {
-      error: authenticationFailed
-        ? "Gmail rejected the SMTP credentials. Check SMTP_USER and use an App Password generated for that same account."
-        : "We couldn't send your application. Please try again or email info.qyzen@gmail.com.",
+      error: getGmailApiFailureMessage(
+        error,
+        "We couldn't send your application. Please try again or email info.qyzen@gmail.com.",
+      ),
     });
   }
 }
