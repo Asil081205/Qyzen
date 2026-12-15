@@ -69,6 +69,15 @@ const services = [
   },
 ];
 
+const collaborations = [
+  {
+    name: "Ceiao Infra",
+    category: "Digital Marketing",
+    summary: "Qyzen collaborates with Ceiao Infra on digital marketing.",
+    url: "https://www.google.com/maps/place/Ceiao+Infra/@12.9861284,80.0940607,17.36z/data=!4m6!3m5!1s0x3a528b495fae9c7f:0x8af74b7da95c0f6b!8m2!3d12.9844932!4d80.0939881!16s%2Fg%2F11p7bg9829?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+  },
+];
+
 const leaders = [
   {
     name: "Jeevan Kumar S",
@@ -395,14 +404,15 @@ function Navigation() {
           <div className={`nav-content${menuOpen ? " nav-content--open" : ""}`}>
             <NavLink className={linkClass} to="/" end>Home</NavLink>
             <NavLink className={linkClass} to="/services">Services</NavLink>
-            <div className={`nav-dropdown${aboutOpen ? " nav-dropdown--open" : ""}${location.pathname === "/about" || location.pathname === "/team" || location.pathname.startsWith("/careers") ? " nav-dropdown--active" : ""}`} onMouseEnter={() => { if (window.matchMedia("(min-width: 760px)").matches) { setAboutOpen(true); setCareersOpen(false); setCommunityOpen(false); setInsightsOpen(false); setContactOpen(false); } }} onMouseLeave={() => window.matchMedia("(min-width: 760px)").matches && setAboutOpen(false)}>
+            <div className={`nav-dropdown${aboutOpen ? " nav-dropdown--open" : ""}${location.pathname === "/about" || location.pathname === "/team" || location.pathname === "/collaborations" || location.pathname.startsWith("/careers") ? " nav-dropdown--active" : ""}`} onMouseEnter={() => { if (window.matchMedia("(min-width: 760px)").matches) { setAboutOpen(true); setCareersOpen(false); setCommunityOpen(false); setInsightsOpen(false); setContactOpen(false); } }} onMouseLeave={() => window.matchMedia("(min-width: 760px)").matches && setAboutOpen(false)}>
               <div className="nav-dropdown__top">
-                <NavLink className={({ isActive }) => `nav-link${isActive || location.pathname === "/team" || location.pathname.startsWith("/careers") ? " nav-link--active" : ""}`} to="/about">About</NavLink>
+                <NavLink className={({ isActive }) => `nav-link${isActive || location.pathname === "/team" || location.pathname === "/collaborations" || location.pathname.startsWith("/careers") ? " nav-link--active" : ""}`} to="/about">About</NavLink>
                 <button type="button" className="nav-caret" aria-label="Show About menu" aria-haspopup="true" aria-expanded={aboutOpen} onClick={() => { setCommunityOpen(false); setCareersOpen(false); setInsightsOpen(false); setContactOpen(false); if (window.matchMedia("(min-width: 760px)").matches) setAboutOpen(true); else setAboutOpen((open) => !open); }} />
               </div>
               <div className="dropdown-panel">
                 <Link to="/about">About Qyzen</Link>
                 <Link className={location.pathname === "/team" ? "dropdown-active" : ""} to="/team">Our Team</Link>
+                <Link className={location.pathname === "/collaborations" ? "dropdown-active" : ""} to="/collaborations">Collaborations</Link>
                 <div className={`nested-dropdown${careersOpen ? " nested-dropdown--open" : ""}`} onMouseEnter={() => window.matchMedia("(min-width: 760px)").matches && setCareersOpen(true)} onMouseLeave={() => window.matchMedia("(min-width: 760px)").matches && setCareersOpen(false)}>
                   <button type="button" className="dropdown-row" aria-expanded={careersOpen} aria-haspopup="true" onClick={() => { if (window.matchMedia("(min-width: 760px)").matches) setCareersOpen(true); else setCareersOpen((open) => !open); }}>Careers <span>›</span></button>
                   <div className="nested-panel">
@@ -459,7 +469,7 @@ function Footer() {
             <p className="footer-tagline">Innovate. Build. Elevate.</p>
             <p>Qyzen is a technology-driven software solutions company committed to building innovative digital experiences and helping businesses grow through technology.</p>
           </div>
-          <div><h2>Company</h2><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/team">Our Team</Link><Link to="/community">Community</Link><Link to="/insights">Insights</Link><Link to="/careers">Careers</Link><Link to="/contact">Contact Us</Link></div>
+          <div><h2>Company</h2><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/team">Our Team</Link><Link to="/collaborations">Collaborations</Link><Link to="/community">Community</Link><Link to="/insights">Insights</Link><Link to="/careers">Careers</Link><Link to="/contact">Contact Us</Link></div>
           <div><h2>Services</h2>{services.map((service) => <Link key={service.number} to="/services">{service.title}</Link>)}</div>
           <div><h2>Contact</h2><a href="mailto:info.qyzen@gmail.com">info.qyzen@gmail.com</a><a href="https://www.instagram.com/qyzenofficiall" target="_blank" rel="noreferrer">@qyzenofficiall</a><span>Chennai, Tamil Nadu, India</span></div>
         </div>
@@ -479,6 +489,7 @@ function SiteLayout() {
     <Route path="/services" element={<ServicesPage />} />
     <Route path="/about" element={<AboutPage />} />
     <Route path="/team" element={<TeamPage />} />
+    <Route path="/collaborations" element={<CollaborationsPage />} />
     <Route path="/contact" element={<ContactPage />} />
     <Route path="/careers" element={<CareersPage />} />
     <Route path="/careers/jobs" element={<JobsPage />} />
@@ -499,6 +510,31 @@ function PageIntro({ eyebrow, title, description, centered = true }) {
 
 function SectionHeading({ eyebrow, title, description, align = "left" }) {
   return <div className={`section-heading section-heading--${align}`}><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{description && <p>{description}</p>}</div>;
+}
+
+function CollaborationsPage() {
+  return <>
+    <PageMeta title="Collaborations" description="Meet the organizations collaborating with Qyzen across digital services." />
+    <PageIntro eyebrow="WORKING TOGETHER" title="Our Collaborations" description="We work alongside organizations to bring focused digital services and shared ideas to life." />
+    <section className="section section--white">
+      <div className="container">
+        <SectionHeading eyebrow="DIGITAL MARKETING" title="Our partner" description="A dedicated space to recognize the organizations collaborating with Qyzen." />
+        <CollaborationCards />
+      </div>
+    </section>
+    <CTASection title="Interested in collaborating with Qyzen?" description="Tell us about your organization and the work you’d like to explore together." button="Discuss a Collaboration" />
+  </>;
+}
+
+function CollaborationCards() {
+  return <div className="collaboration-grid">
+    {collaborations.map((collaboration) => <article className="collaboration-card" key={collaboration.name}>
+      <span className="collaboration-card__category">{collaboration.category}</span>
+      <h2>{collaboration.name}</h2>
+      <p>{collaboration.summary}</p>
+      <a className="text-link" href={collaboration.url} target="_blank" rel="noreferrer">View on Google Maps <span aria-hidden="true">↗</span></a>
+    </article>)}
+  </div>;
 }
 
 function CTASection({ title = "Have an idea? Let's build something great together.", description = "Tell us what you’re working on. We’d love to explore how we can help.", button = "Get In Touch" }) {
@@ -773,7 +809,8 @@ function HomePage() {
     </section>
     <section className="section section--white"><div className="container about-home"><div><p className="eyebrow">WHO WE ARE</p><h2>Technology with a clear purpose.</h2><p>Qyzen is a technology-driven software solutions company dedicated to building innovative digital experiences. We combine creativity, technology, and strategic thinking to develop solutions that help businesses grow and individuals achieve their potential.</p><Link className="text-link" to="/about">More about Qyzen <span>↗</span></Link><div className="home-audiences"><h3>Who we work with</h3><div><span>Startups with a new idea</span><span>Businesses ready to grow</span><span>People building technology skills</span></div></div></div><div className="about-home__aside"><span className="aside-index">01 / OUR APPROACH</span><p>Great digital products begin with understanding. We bring people, design, and engineering together to turn ambitious ideas into useful, lasting outcomes.</p><p>We keep the process collaborative, explain technical choices in plain language, and focus on work that serves a clear purpose.</p><div className="metrics"><div><b>05</b><span>Core capabilities</span></div><div><b>01</b><span>Collaborative team</span></div><div><b>∞</b><span>Room to grow</span></div></div></div></div></section>
     <section className="section section--soft"><div className="container"><SectionHeading eyebrow="WHAT WE DO" title="Digital solutions, made practical." description="From a first conversation to continued support, we help your next step become a confident one."/><div className="service-preview-grid">{services.map((service) => <Link className="service-preview" to="/services" key={service.number}><span className="service-preview__num">{service.number}</span><div><h3>{service.title}</h3><p>{service.short}</p></div><span className="service-preview__arrow">↗</span></Link>)}</div><div className="section-action"><Link className="text-link" to="/services">Explore all services <span>↗</span></Link></div></div></section>
-    <section className="section section--white"><div className="container"><SectionHeading eyebrow="CLIENT RATINGS" title="Customer reviews" description="Ratings and service summaries for two of our customers."/><div className="client-review-grid">{clientReviews.map((review) => <article className="client-review" key={review.name}><div className="client-review__top"><span className="client-review__category">{review.category}</span><div className="client-review__rating" role="img" aria-label={`${review.rating} out of 5 stars`}><span className="client-review__stars" style={{ "--rating-fill": `${review.rating / 5 * 100}%` }} aria-hidden="true">★★★★★</span><strong>{review.rating.toFixed(1)}</strong><span>/ 5</span></div></div><h3>{review.name}</h3><p className="client-review__service">{review.service}</p><p className="client-review__summary">{review.summary}</p></article>)}</div></div></section>
+    <section className="section section--white"><div className="container"><SectionHeading eyebrow="CLIENTS" title="Client experiences" description="A selection of businesses and experiences connected with Qyzen."/><div className="client-review-grid">{clientReviews.map((review) => <article className="client-review" key={review.name}><div className="client-review__top"><span className="client-review__category">{review.category}</span>{review.rating !== undefined && <div className="client-review__rating" role="img" aria-label={`${review.rating} out of 5 stars`}><span className="client-review__stars" style={{ "--rating-fill": `${review.rating / 5 * 100}%` }} aria-hidden="true">★★★★★</span><strong>{review.rating.toFixed(1)}</strong><span>/ 5</span></div>}</div><h3>{review.name}</h3><p className="client-review__service">{review.service}</p><p className="client-review__summary">{review.summary}</p></article>)}</div></div></section>
+    <section className="section section--soft"><div className="container"><SectionHeading eyebrow="COLLABORATIONS" title="Organizations we collaborate with" description="Meet the organizations working alongside Qyzen."/><CollaborationCards /></div></section>
     <section className="section section--white"><div className="container"><SectionHeading eyebrow="WHY QYZEN" title="A partner in progress." description="Good work comes from strong collaboration and a commitment to doing the details well."/><div className="reason-grid">{reasons.map(([number, title, text]) => <article className="reason-card" key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
     <section className="section section--soft"><div className="container"><SectionHeading eyebrow="HOW WE WORK" title="A clear path from idea to impact."/><div className="process-grid">{process.map(([number, title, text]) => <article className="process-card" key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
     <section className="section section--white"><div className="container team-home"><div><SectionHeading eyebrow="THE PEOPLE BEHIND QYZEN" title="A team built to move ideas forward." description="Business vision, technical expertise, operations, and marketing—working together to build what's next. Each leader brings a distinct perspective to how we plan, create, and support our work."/><Link className="text-link" to="/team">Meet our leadership team <span>↗</span></Link></div><div className="team-home__portraits">{leaders.map((leader) => <article className="team-home__person" key={leader.handle}><img src={leader.image} alt={leader.name} loading="lazy" /><h3>{leader.name}</h3><p>{leader.title}</p></article>)}</div></div></section>

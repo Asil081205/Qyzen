@@ -719,6 +719,12 @@ body { font-size: 17px; }
 .client-review__service { margin: 0 0 13px; color: var(--accent-dark); font-size: 12px; font-weight: 700; }
 .client-review__summary { margin: 0; color: #697680; font-size: 13px; line-height: 1.7; }
 
+.collaboration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.collaboration-card { min-width: 0; padding: 28px; border: 1px solid #e1e6e9; background: #fff; }
+.collaboration-card__category { display: inline-block; margin-bottom: 22px; padding: 6px 8px; background: #f7eee9; color: #9d573f; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.collaboration-card h2 { margin: 0 0 10px; font-size: 25px; letter-spacing: -.035em; }
+.collaboration-card p { margin: 0 0 18px; color: #697680; font-size: 14px; line-height: 1.7; }
+
 @media (max-width: 760px) {
   .client-review-grid { grid-template-columns: 1fr; }
 }
