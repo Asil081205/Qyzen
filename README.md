@@ -24,10 +24,27 @@ the password. See [EMAIL_SETUP.md](./EMAIL_SETUP.md) for setup details.
 npm run build
 ```
 
-For Vercel deployments, configure `SMTP_USER` and `SMTP_APP_PASSWORD` as project
-environment variables. The production contact and application endpoints are
-`api/contact.js` and `api/application.js`.
+## Deploy the email API to Render
 
-The current Cloudflare Workers deployment serves the static site only. Direct
-form submission there requires proxying `/api/contact` and `/api/application`
-to Vercel or deploying the site and API together on Vercel.
+Create a **Web Service** from this GitHub repository on Render. Set:
+
+- Build command: `npm ci`
+- Start command: `npm start`
+- Health check path: `/healthz`
+
+In the Render service's Environment settings, add `SMTP_USER`,
+`SMTP_APP_PASSWORD`, and `ALLOWED_ORIGINS`. Set `ALLOWED_ORIGINS` to the exact
+website origin, for example
+`https://qyzensoftwaresolutions.info-qyzen.workers.dev` (no trailing slash).
+Use comma-separated origins if the site has more than one production hostname.
+Keep the Gmail App Password only in Render's environment settings.
+
+After deploying, set `VITE_API_BASE_URL` to the Render service URL (for example
+`https://your-service.onrender.com`) in the Cloudflare site's **build**
+environment, then rebuild and redeploy the static site. This keeps the website
+on Cloudflare while sending API requests to Render. The API handlers are
+`api/contact.js` and `api/application.js`; `server.js` exposes them as a
+Render-compatible web service.
+
+The local Vite development server continues to serve the API routes itself, so
+leave `VITE_API_BASE_URL` blank for local development.

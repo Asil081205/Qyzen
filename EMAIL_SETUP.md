@@ -24,10 +24,27 @@ or DOCX resume (up to 3 MB) to `/api/application`. The server emails the
 application and attachment to the hiring inbox; submissions are not stored by
 the website.
 
-## Vercel deployment
+## Render backend with the Cloudflare website
 
-Add `SMTP_USER` and `SMTP_APP_PASSWORD` under the project's Environment Variables, then redeploy. The `api/contact.js` and `api/application.js` functions handle production requests; Vite provides both endpoints locally.
+Create a Render **Web Service** from this repository and use:
 
-The current `workers.dev` deployment serves the static site without these API
-functions. To use the forms there, proxy `/api/contact` and `/api/application`
-to Vercel or deploy the site and API together on Vercel.
+- Build command: `npm ci`
+- Start command: `npm start`
+- Health check path: `/healthz`
+
+Set these Render environment variables:
+
+- `SMTP_USER`: the Gmail account used to send form emails.
+- `SMTP_APP_PASSWORD`: an App Password generated for that same Gmail account.
+- `ALLOWED_ORIGINS`: the exact origin of the production website, without a
+  trailing slash. For the current site this is
+  `https://qyzensoftwaresolutions.info-qyzen.workers.dev`.
+
+After the Render deployment is live, set `VITE_API_BASE_URL` to its service URL
+in the Cloudflare site's build environment and rebuild/redeploy the frontend.
+The browser will then call the Render API while visitors continue using the
+Cloudflare website URL. Never put SMTP credentials in `VITE_` variables or in
+the frontend.
+
+For Vercel, the same handler files can also be deployed as serverless functions
+by setting `SMTP_USER` and `SMTP_APP_PASSWORD` in the Vercel project settings.

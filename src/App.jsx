@@ -27,6 +27,8 @@ import ctoPortrait from "../CTO.jpeg";
 import cooPortrait from "../COO.jpeg";
 import cmoPortrait from "../CMO.jpeg";
 
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
+
 const services = [
   {
     number: "01",
@@ -1124,7 +1126,7 @@ function ContactPage({ standalone = false }) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(`${apiBaseUrl}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -1288,7 +1290,7 @@ function JobApplicationPage() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/application", {
+      const response = await fetch(`${apiBaseUrl}/api/application`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1409,7 +1411,7 @@ function InternshipsPage() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/application", {
+      const response = await fetch(`${apiBaseUrl}/api/application`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
