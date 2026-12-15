@@ -31,6 +31,9 @@ interested domain, reason for applying, and resume.
 
 The OAuth client and refresh token must belong to the Gmail account that sends
 the messages. Keep all three values private.
+The local Vite API middleware handles `/api` requests directly. If its Gmail
+OAuth variables are missing, it returns a configuration error instead of
+contacting the production Render service.
 
 The job and internship application forms post applicant details and a PDF, DOC,
 or DOCX resume (up to 3 MB) to `/api/application`. The server emails the

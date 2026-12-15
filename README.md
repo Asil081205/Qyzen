@@ -49,4 +49,5 @@ API handlers are `api/contact.js` and `api/application.js`; `server.js` exposes
 them as a Render-compatible web service.
 
 The local Vite development server continues to serve the API routes itself, so
-leave `VITE_API_BASE_URL` blank for local development.
+leave `VITE_API_BASE_URL` blank for local development. Local email delivery
+also requires the Gmail OAuth variables in `.env.local`.
