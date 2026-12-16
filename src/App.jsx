@@ -1,6 +1,15 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation, useParams, useSearchParams } from "react-router-dom";
 import ProfileCard from "./ProfileCard.jsx";
+import {
+  projectServiceOptions,
+  projectTimelineOptions,
+  serviceEnquiryConfig,
+  services,
+} from "./servicesData.js";
+
+const loadServicesGallery = () => import("./ServicesGalleryPage.jsx");
+const ServicesGalleryPage = lazy(loadServicesGallery);
 import healthcareGrowth from "./assets/community-healthcare-growth.jpeg";
 import healthcareCare from "./assets/community-healthcare-care.jpeg";
 import empowermentWorkshop from "./assets/community-empowerment-workshop.jpeg";
@@ -11,11 +20,6 @@ import blogInsightImage from "./assets/insights-ai-blog.svg";
 import blogGuideImage from "./assets/insights-blog-guide.jpeg";
 import caseStudyInsightImage from "./assets/insights-ai-case-study.svg";
 import caseStudyFeatureImage from "./assets/insights-case-study-workflow.jpeg";
-import webDevelopmentImage from "./assets/service-web-development.png";
-import appDevelopmentImage from "./assets/service-app-development.png";
-import digitalMarketingImage from "./assets/service-digital-marketing.png";
-import techConsultingImage from "./assets/service-tech-consulting.png";
-import skillDevelopmentImage from "./assets/service-skill-development.png";
 import qyzenLogo from "./assets/qyzen-logo-transparent.png";
 import ceiaoInfraLogo from "./assets/ceiao-infra-logo.png";
 import homeCareerDevelopment from "./assets/home-career-development.jpeg";
@@ -31,49 +35,6 @@ const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL
   || (import.meta.env.DEV ? "" : "https://qyzen.onrender.com"))
   .trim()
   .replace(/\/+$/, "");
-
-const services = [
-  {
-    number: "01",
-    title: "Web Development",
-    image: webDevelopmentImage,
-    short: "Responsive websites and web apps tailored to your business goals.",
-    highlights: ["Custom websites and web apps", "E-commerce and API integrations", "Responsive, accessible design"],
-    cta: "Start Your Web Project",
-  },
-  {
-    number: "02",
-    title: "App Development",
-    image: appDevelopmentImage,
-    short: "Mobile apps that make it easier for customers to connect with your business.",
-    highlights: ["iOS and Android apps", "Native and cross-platform development", "UX, APIs, testing, and support"],
-    cta: "Build Your Application",
-  },
-  {
-    number: "03",
-    title: "Digital Marketing",
-    image: digitalMarketingImage,
-    short: "Reach the right audience and grow your brand with focused digital campaigns.",
-    highlights: ["SEO and paid search", "Social media and content strategy", "Analytics and lead generation"],
-    cta: "Grow Your Business",
-  },
-  {
-    number: "04",
-    title: "Tech Consulting",
-    image: techConsultingImage,
-    short: "Clear technical guidance to help you choose, improve, and scale your systems.",
-    highlights: ["Technology strategy and architecture", "Cloud and platform planning", "Security and performance reviews"],
-    cta: "Talk to Our Experts",
-  },
-  {
-    number: "05",
-    title: "Skill Development",
-    image: skillDevelopmentImage,
-    short: "Build practical technology skills through guided, hands-on learning.",
-    highlights: ["Programming and software development", "AI, data, and cloud fundamentals", "Project work and career mentorship"],
-    cta: "Start Learning With Qyzen",
-  },
-];
 
 const collaborations = [
   {
@@ -156,7 +117,6 @@ const contactServiceOptions = [
   ...contactInquiryTopics.map((topic) => topic.value),
   "Other",
 ];
-const projectServiceOptions = services.map((service) => service.title);
 
 const howDidYouHearOptions = [
   "Google or another search engine",
@@ -165,128 +125,6 @@ const howDidYouHearOptions = [
   "Existing Qyzen client",
   "Other",
 ];
-
-const projectTimelineOptions = [
-  "As soon as possible",
-  "Within 1 month",
-  "Within 1–3 months",
-  "More than 3 months",
-  "Just exploring",
-];
-
-const serviceEnquiryConfig = {
-  "Web Development": {
-    pageTitle: "Start your web project.",
-    pageDescription: "Tell us what you want your website or web application to do, and we’ll help you plan the next step.",
-    sidebarTitle: "A clear brief starts a useful website.",
-    sidebarDescription: "Share your goals, audience, and any existing site or tools so we can understand what you need.",
-    sidebarPoints: [
-      "The kind of website or web app you need.",
-      "Who will use it and what they should be able to do.",
-      "Any existing site, platform, or target launch date.",
-    ],
-    title: "Let’s shape your web project.",
-    description: "Choose the closest project type, then share your requirements and preferred timing.",
-    points: ["Tell us about the audience and key features.", "Include an existing website link if you have one.", "Share your ideal launch window."],
-    formTitle: "Tell us about your website project.",
-    formDescription: "Your answers help us understand the website or web app you have in mind.",
-    focusLabel: "What do you need built?",
-    focusOptions: ["Business website", "E-commerce website", "Web application", "Website redesign", "Other"],
-    detailsLabel: "Website / web app requirements",
-    messagePlaceholder: "What should the website or web app help people do?",
-    budgetLabel: "Project budget (optional)",
-    includeProjectUrl: true,
-  },
-  "App Development": {
-    pageTitle: "Let’s plan your app.",
-    pageDescription: "Tell us about the app idea, who it is for, and which devices or platforms you want to support.",
-    sidebarTitle: "Start with the problem your app solves.",
-    sidebarDescription: "A little context about your users and the app’s essential features helps us guide the conversation.",
-    sidebarPoints: [
-      "The people who will use the app and their needs.",
-      "The platforms or devices you want to support.",
-      "The features that matter most for a first release.",
-    ],
-    title: "Tell us about your app idea.",
-    description: "Select the platform you have in mind and describe the main features or user experience.",
-    points: ["Share whether you need iOS, Android, or both.", "Describe the core features and users.", "Tell us about any existing app or service to connect."],
-    formTitle: "Share your app requirements.",
-    formDescription: "We’ll use these details to understand your target platforms and app goals.",
-    focusLabel: "Target platform",
-    focusOptions: ["iOS", "Android", "iOS and Android", "Cross-platform app", "Not sure yet"],
-    detailsLabel: "App idea and key features",
-    messagePlaceholder: "What should the app help users do?",
-    budgetLabel: "Project budget (optional)",
-    includeProjectUrl: true,
-  },
-  "Digital Marketing": {
-    pageTitle: "Grow your digital presence.",
-    pageDescription: "Tell us about your audience, marketing goals, and the channels you want to improve.",
-    sidebarTitle: "Good marketing starts with clear goals.",
-    sidebarDescription: "Share what you want to achieve and what you have already tried so we can focus the discussion.",
-    sidebarPoints: [
-      "Your business, audience, and current online presence.",
-      "The goals you want to prioritize.",
-      "Any channels or campaigns you already use.",
-    ],
-    title: "What would you like to grow?",
-    description: "Choose the area you want help with and tell us what success would look like for your business.",
-    points: ["Describe your target audience and offer.", "Share your priority channels or campaign goals.", "Include a website or social profile link if available."],
-    formTitle: "Tell us about your marketing goals.",
-    formDescription: "These details help us understand the channels and outcomes that matter to you.",
-    focusLabel: "What would you like help with?",
-    focusOptions: ["SEO", "Social media", "Paid advertising", "Content strategy", "Analytics and lead generation", "Multiple areas"],
-    detailsLabel: "Marketing goals and audience",
-    messagePlaceholder: "What would you like your digital marketing to achieve?",
-    budgetLabel: "Marketing budget (optional)",
-    includeProjectUrl: true,
-  },
-  "Tech Consulting": {
-    pageTitle: "Get clear technical guidance.",
-    pageDescription: "Tell us about the systems, technical decisions, or challenges you would like help with.",
-    sidebarTitle: "Bring us the question you need to solve.",
-    sidebarDescription: "Share the current setup, constraints, and outcome you are aiming for.",
-    sidebarPoints: [
-      "The system, platform, or technical decision involved.",
-      "What is not working or what you want to improve.",
-      "Any deadlines, constraints, or existing documentation.",
-    ],
-    title: "What technical challenge can we help with?",
-    description: "Choose the area that best fits your needs, then add the context our team should know.",
-    points: ["Describe your current system or architecture.", "Share reliability, security, or performance concerns.", "Tell us what a successful outcome looks like."],
-    formTitle: "Describe your consulting needs.",
-    formDescription: "A few details about your current technology and goals will help us prepare.",
-    focusLabel: "Area of support",
-    focusOptions: ["Technology strategy", "Architecture review", "Cloud planning", "Security", "Performance", "Other"],
-    detailsLabel: "Systems and technical requirements",
-    messagePlaceholder: "What technical question or challenge would you like to discuss?",
-    budgetLabel: "Engagement budget (optional)",
-    includeProjectUrl: false,
-  },
-  "Skill Development": {
-    pageTitle: "Find the right learning path.",
-    pageDescription: "Tell us what you want to learn, your current experience, and the kind of support you are looking for.",
-    sidebarTitle: "Learning works best when it fits your goals.",
-    sidebarDescription: "Share your interests and experience so we can discuss suitable learning options.",
-    sidebarPoints: [
-      "The technology or skill area you want to learn.",
-      "Your current experience and learning goals.",
-      "Your preferred format or timing, if known.",
-    ],
-    title: "What would you like to learn?",
-    description: "Choose a learning area and tell us what you hope to be able to do next.",
-    points: ["Share your current experience level.", "Tell us whether you prefer guided learning or project practice.", "Include your preferred start window."],
-    formTitle: "Tell us about your learning goals.",
-    formDescription: "We’ll use your interests and experience to guide you toward a suitable learning path.",
-    focusLabel: "Learning area",
-    focusOptions: ["Web development", "App development", "Python", "AI and machine learning", "Data analytics", "Digital marketing", "UI/UX design", "Other"],
-    detailsLabel: "Experience and learning goals",
-    messagePlaceholder: "What would you like to learn, and what experience do you already have?",
-    budgetLabel: "Training budget (optional)",
-    hideBudget: true,
-    includeProjectUrl: false,
-  },
-};
 
 const contactGuidance = {
   "Join the Team": {
@@ -460,6 +298,7 @@ function PageMeta({ title, description }) {
 
 function Navigation() {
   const location = useLocation();
+  const isServicesRoute = location.pathname === "/services";
   const islandRef = useRef(null);
   const lastScrollY = useRef(0);
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -471,6 +310,10 @@ function Navigation() {
   const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
+    if (isServicesRoute) {
+      setHeaderHidden(false);
+      return undefined;
+    }
     lastScrollY.current = window.scrollY;
 
     function updateHeaderVisibility() {
@@ -488,7 +331,7 @@ function Navigation() {
 
     window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
     return () => window.removeEventListener("scroll", updateHeaderVisibility);
-  }, []);
+  }, [isServicesRoute]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -533,7 +376,7 @@ function Navigation() {
   const linkClass = ({ isActive }) => `nav-link${isActive ? " nav-link--active" : ""}`;
 
   return (
-    <header className={`site-header${headerHidden ? " site-header--hidden" : ""}`}>
+    <header className={`site-header${headerHidden ? " site-header--hidden" : ""}${isServicesRoute ? " site-header--dark" : ""}`}>
       <div className="header-inner">
         <Link className="brand" to="/" aria-label="Qyzen home">
           <img className="brand-logo" src={qyzenLogo} alt="" /><span className="brand-name">QYZEN</span>
@@ -544,7 +387,15 @@ function Navigation() {
           </button>
           <div className={`nav-content${menuOpen ? " nav-content--open" : ""}`}>
             <NavLink className={linkClass} to="/" end>Home</NavLink>
-            <NavLink className={linkClass} to="/services">Services</NavLink>
+            <NavLink
+              className={linkClass}
+              to="/services"
+              onMouseEnter={loadServicesGallery}
+              onFocus={loadServicesGallery}
+              onPointerDown={loadServicesGallery}
+            >
+              Services
+            </NavLink>
             <div className={`nav-dropdown${aboutOpen ? " nav-dropdown--open" : ""}${location.pathname === "/about" || location.pathname === "/team" || location.pathname === "/collaborations" || location.pathname.startsWith("/careers") ? " nav-dropdown--active" : ""}`} onMouseEnter={() => { if (window.matchMedia("(min-width: 760px)").matches) { setAboutOpen(true); setCareersOpen(false); setCommunityOpen(false); setInsightsOpen(false); setContactOpen(false); } }} onMouseLeave={() => window.matchMedia("(min-width: 760px)").matches && setAboutOpen(false)}>
               <div className="nav-dropdown__top">
                 <NavLink className={({ isActive }) => `nav-link${isActive || location.pathname === "/team" || location.pathname === "/collaborations" || location.pathname.startsWith("/careers") ? " nav-link--active" : ""}`} to="/about">About</NavLink>
@@ -611,7 +462,7 @@ function Footer() {
             <p>Qyzen is a technology-driven software solutions company committed to building innovative digital experiences and helping businesses grow through technology.</p>
           </div>
           <div><h2>Company</h2><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/team">Our Team</Link><Link to="/collaborations">Collaborations</Link><Link to="/community">Community</Link><Link to="/insights">Insights</Link><Link to="/careers">Careers</Link><Link to="/contact">Contact Us</Link></div>
-          <div><h2>Services</h2>{services.map((service) => <Link key={service.number} to="/services">{service.title}</Link>)}</div>
+          <div><h2>Services</h2>{services.map((service) => <Link key={service.number} to={`/services?service=${encodeURIComponent(service.title)}`}>{service.title}</Link>)}</div>
           <div><h2>Contact</h2><a href="mailto:info.qyzen@gmail.com">info.qyzen@gmail.com</a><a href="https://www.instagram.com/qyzenofficiall" target="_blank" rel="noreferrer">@qyzenofficiall</a><span>Chennai, Tamil Nadu, India</span></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Qyzen Software Solutions. All Rights Reserved.</span><span>Innovate. Build. Elevate.</span></div>
@@ -622,6 +473,7 @@ function Footer() {
 
 function SiteLayout() {
   const location = useLocation();
+  const isServicesRoute = location.pathname === "/services";
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [location.key]);
@@ -644,7 +496,7 @@ function SiteLayout() {
     <Route path="/insights/blogs" element={<BlogsPage />} />
     <Route path="/insights/case-studies" element={<CaseStudiesPage />} />
     <Route path="*" element={<NotFoundPage />} />
-  </Routes></main><Footer /></>;
+  </Routes></main>{!isServicesRoute && <Footer />}</>;
 }
 
 function PageIntro({ eyebrow, title, description, centered = true }) {
@@ -985,7 +837,7 @@ function HomePage() {
       </div>
     </section>
     <section className="section section--white"><div className="container about-home"><div><p className="eyebrow">WHO WE ARE</p><h2>Technology with a clear purpose.</h2><p>Qyzen is a technology-driven software solutions company dedicated to building innovative digital experiences. We combine creativity, technology, and strategic thinking to develop solutions that help businesses grow and individuals achieve their potential.</p><Link className="text-link" to="/about">More about Qyzen <span>↗</span></Link><div className="home-audiences"><h3>Who we work with</h3><div><span>Startups with a new idea</span><span>Businesses ready to grow</span><span>People building technology skills</span></div></div></div><div className="about-home__aside"><span className="aside-index">01 / OUR APPROACH</span><p>Great digital products begin with understanding. We bring people, design, and engineering together to turn ambitious ideas into useful, lasting outcomes.</p><p>We keep the process collaborative, explain technical choices in plain language, and focus on work that serves a clear purpose.</p><div className="metrics"><div><b>05</b><span>Core capabilities</span></div><div><b>01</b><span>Collaborative team</span></div><div><b>∞</b><span>Room to grow</span></div></div></div></div></section>
-    <section className="section section--soft"><div className="container"><SectionHeading eyebrow="WHAT WE DO" title="Digital solutions, made practical." description="From a first conversation to continued support, we help your next step become a confident one."/><div className="service-preview-grid">{services.map((service) => <Link className="service-preview" to="/services" key={service.number}><span className="service-preview__num">{service.number}</span><div><h3>{service.title}</h3><p>{service.short}</p></div><span className="service-preview__arrow">↗</span></Link>)}</div><div className="section-action"><Link className="text-link" to="/services">Explore all services <span>↗</span></Link></div></div></section>
+    <section className="section section--soft"><div className="container"><SectionHeading eyebrow="WHAT WE DO" title="Digital solutions, made practical." description="From a first conversation to continued support, we help your next step become a confident one."/><div className="service-preview-grid">{services.map((service) => <Link className="service-preview" to={`/services?service=${encodeURIComponent(service.title)}`} key={service.number}><span className="service-preview__num">{service.number}</span><div><h3>{service.title}</h3><p>{service.short}</p></div><span className="service-preview__arrow">↗</span></Link>)}</div><div className="section-action"><Link className="text-link" to="/services">Explore all services <span>↗</span></Link></div></div></section>
     <section className="section section--white"><div className="container"><SectionHeading eyebrow="CLIENTS" title="Client experiences" description="A selection of businesses and experiences connected with Qyzen."/><div className="client-review-grid">{clientReviews.map((review) => <article className="client-review" key={review.name}><div className="client-review__top"><span className="client-review__category">{review.category}</span>{review.rating !== undefined && <div className="client-review__rating" role="img" aria-label={`${review.rating} out of 5 stars`}><span className="client-review__stars" style={{ "--rating-fill": `${review.rating / 5 * 100}%` }} aria-hidden="true">★★★★★</span><strong>{review.rating.toFixed(1)}</strong><span>/ 5</span></div>}</div><h3>{review.name}</h3><p className="client-review__service">{review.service}</p><p className="client-review__summary">{review.summary}</p></article>)}</div></div></section>
     <section className="section section--soft"><div className="container"><SectionHeading eyebrow="COLLABORATIONS" title="Organizations we collaborate with" description="Meet the organizations working alongside Qyzen."/><CollaborationCards /></div></section>
     <section className="section section--white"><div className="container"><SectionHeading eyebrow="WHY QYZEN" title="A partner in progress." description="Good work comes from strong collaboration and a commitment to doing the details well."/><div className="reason-grid">{reasons.map(([number, title, text]) => <article className="reason-card" key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
@@ -996,21 +848,17 @@ function HomePage() {
 }
 
 function ServicesPage() {
-  return <>
-    <PageMeta title="Services" description="Explore Qyzen's web and app development, digital marketing, technology consulting, and skill development services." />
-    <PageIntro eyebrow="WHAT WE DO" title="Our Services" description="Comprehensive digital solutions to build, grow, and transform your business." />
-    <section className="section section--white services-page"><div className="container">{services.map((service, index) => <article className={`service-detail${index % 2 ? " service-detail--reverse" : ""}`} id={`service-${service.number}`} key={service.number}>
-      <div className="service-detail__visual"><img className="service-detail__image" src={service.image} alt={`${service.title} illustration`} loading="lazy" /></div>
-      <div className="service-detail__content">
-        <p className="service-detail__number">{service.number} / SERVICES</p>
-        <h2>{service.title}</h2>
-        <p>{service.short}</p>
-        <ul className="service-detail__highlights">{service.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-        <Link className="button button--primary button--small" to={`/project-enquiry?service=${encodeURIComponent(service.title)}`}>{service.cta} <span>↗</span></Link>
-      </div>
-    </article>)}</div></section>
-    <CTASection title="Ready to move your idea forward?" description="Share a little about your goals and we’ll start with a conversation." button="Start Your Project" to="/project-enquiry" />
-  </>;
+  return (
+    <>
+      <PageMeta
+        title="Services"
+        description="Explore Qyzen's web and app development, digital marketing, technology consulting, and skill development services in an interactive 3D gallery."
+      />
+      <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#e8eaec" }} />}>
+        <ServicesGalleryPage />
+      </Suspense>
+    </>
+  );
 }
 
 function AboutPage() {
@@ -1062,9 +910,21 @@ function ContactPage({ standalone = false }) {
   const [searchParams] = useSearchParams();
   const selectedMember = searchParams.get("member") || "";
   const selectedService = searchParams.get("service") || "";
+  const selectedFocus = searchParams.get("focus") || "";
+  const selectedTimeline = searchParams.get("timeline") || "";
+  const selectedTier = searchParams.get("tier") || "";
+  const selectedEngagement = searchParams.get("engagement") || "";
+  const selectedBrief = searchParams.get("brief") || "";
   const initialService = contactServiceOptions.includes(selectedService) ? selectedService : "";
   const initialProjectService = projectServiceOptions.includes(selectedService) ? selectedService : "";
   const initialTopic = standalone ? initialProjectService : initialService;
+  const prefilledMessage = selectedMember
+    ? `I would like to connect with ${selectedMember}.\n\n`
+    : selectedBrief
+      ? `Selected services from gallery brief:\n${selectedBrief}\n\nAdditional details:\n`
+      : selectedTier || selectedEngagement
+        ? `Preferred setup: ${[selectedTier && `Tier: ${selectedTier}`, selectedEngagement && `Model: ${selectedEngagement}`].filter(Boolean).join(" · ")}\n\n`
+        : "";
   const [selectedTopic, setSelectedTopic] = useState(initialTopic);
   const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -1191,8 +1051,8 @@ function ContactPage({ standalone = false }) {
             </div>
             {serviceConfig && <>
               <div className="form-row">
-                <SelectField key={`${currentTopic}-focus`} label={serviceConfig.focusLabel} name="serviceFocus" options={serviceConfig.focusOptions} placeholder="Choose an area" required />
-                <SelectField key={`${currentTopic}-timeline`} label="Preferred start" name="timeline" options={projectTimelineOptions} placeholder="Choose a timeframe" />
+                <SelectField key={`${currentTopic}-focus-${selectedFocus}`} label={serviceConfig.focusLabel} name="serviceFocus" initialValue={selectedFocus} options={serviceConfig.focusOptions} placeholder="Choose an area" required />
+                <SelectField key={`${currentTopic}-timeline-${selectedTimeline}`} label="Preferred start" name="timeline" initialValue={selectedTimeline} options={projectTimelineOptions} placeholder="Choose a timeframe" />
               </div>
               {serviceConfig.includeProjectUrl && <Field label="Current website or product link (optional)" name="projectUrl" type="url" placeholder="https://" />}
             </>}
@@ -1206,7 +1066,7 @@ function ContactPage({ standalone = false }) {
             </div>}
             <label className="field">
               <span>{guidance.detailsLabel || (isCareerInquiry ? "Career interests and experience" : isCommunityInquiry ? "Your community idea" : "Your message")}</span>
-              <textarea name="message" rows="5" required defaultValue={selectedMember ? `I would like to connect with ${selectedMember}.\n\n` : ""} placeholder={guidance.messagePlaceholder} />
+              <textarea key={prefilledMessage} name="message" rows="5" required defaultValue={prefilledMessage} placeholder={guidance.messagePlaceholder} />
             </label>
             <button className="button button--primary" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending…" : standalone || serviceConfig ? "Send Project Enquiry" : "Send Message"} <span>↗</span></button>
             <p className="form-note">Your message will be sent securely to info.qyzen@gmail.com. This website does not store form submissions.</p>
@@ -1506,5 +1366,18 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => {
+        loadServicesGallery();
+      }, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(() => {
+      loadServicesGallery();
+    }, 1200);
+    return () => window.clearTimeout(id);
+  }, []);
   return <SiteLayout />;
 }
