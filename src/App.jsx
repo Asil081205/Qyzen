@@ -20,12 +20,12 @@ import blogInsightImage from "./assets/insights-ai-blog.svg";
 import blogGuideImage from "./assets/insights-blog-guide.jpeg";
 import caseStudyInsightImage from "./assets/insights-ai-case-study.svg";
 import caseStudyFeatureImage from "./assets/insights-case-study-workflow.jpeg";
-import qyzenLogo from "./assets/qyzen-logo-transparent.png";
-import ceiaoInfraLogo from "./assets/ceiao-infra-logo.png";
-import homeCareerDevelopment from "./assets/home-career-development.jpeg";
-import homeSoftwareEngineering from "./assets/home-software-engineering.jpeg";
-import homeCollaborativePlanning from "./assets/home-collaborative-planning.jpeg";
-import homeAiCloudInnovation from "./assets/home-ai-cloud-innovation.jpeg";
+import qyzenLogo from "./assets/qyzen-logo-nav.png";
+import ceiaoInfraLogo from "./assets/ceiao-infra-logo-card.png";
+import homeCareerDevelopment from "./assets/home-career-development-opt.jpg";
+import homeSoftwareEngineering from "./assets/home-software-engineering-opt.jpg";
+import homeCollaborativePlanning from "./assets/home-collaborative-planning-opt.jpg";
+import homeAiCloudInnovation from "./assets/home-ai-cloud-innovation-opt.jpg";
 import ceoPortrait from "../CEO.jpeg";
 import ctoPortrait from "../CTO.jpeg";
 import cooPortrait from "../COO.jpeg";
@@ -808,8 +808,8 @@ function HomePage() {
     <section className="home-carousel" aria-label="Featured Qyzen solutions" aria-roledescription="carousel">
       <div className="home-carousel__viewport">
         <div className="home-carousel__track">
-          {homeSlides.map((slide, index) => <article className={`home-carousel__slide${index === activeSlide ? " home-carousel__slide--active" : ""}`} key={slide.src} role="group" aria-roledescription="slide" aria-label={`Slide ${index + 1} of ${homeSlides.length}`} aria-hidden={index !== activeSlide}>
-            <img src={slide.src} alt={slide.alt} loading="eager" decoding="async" />
+          {homeSlides.map((slide, index) => <div className={`home-carousel__slide${index === activeSlide ? " home-carousel__slide--active" : ""}`} key={slide.src} role="group" aria-roledescription="slide" aria-label={`Slide ${index + 1} of ${homeSlides.length}`} aria-hidden={index !== activeSlide}>
+            <img src={slide.src} alt={slide.alt} loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "low"} decoding="async" />
             <div
               className="home-carousel__content"
               onFocusCapture={() => setCarouselFocused(true)}
@@ -824,11 +824,11 @@ function HomePage() {
                 {slide.highlights.map((highlight) => <li key={highlight}><span aria-hidden="true" />{highlight}</li>)}
               </ul>
               <div className="home-carousel__actions">
-                <Link className="button button--primary" to="/services" tabIndex={index === activeSlide ? 0 : -1}>Explore Our Services <span aria-hidden="true">↗</span></Link>
+                <Link className="button button--primary" to="/services" onMouseEnter={loadServicesGallery} onFocus={loadServicesGallery} tabIndex={index === activeSlide ? 0 : -1}>Explore Our Services <span aria-hidden="true">↗</span></Link>
                 <Link className="button button--outline" to="/contact" tabIndex={index === activeSlide ? 0 : -1}>Get In Touch</Link>
               </div>
             </div>
-          </article>)}
+          </div>)}
         </div>
         <div className="home-carousel__controls">
           <button type="button" aria-label="Previous slide" onClick={() => setActiveSlide((current) => (current - 1 + homeSlides.length) % homeSlides.length)}>&lt;</button>
@@ -1024,8 +1024,8 @@ function ContactPage({ standalone = false }) {
           </div>
           <a className="contact-item" href="mailto:info.qyzen@gmail.com"><span>✉</span><div><small>Email</small><b>info.qyzen@gmail.com</b></div><i>↗</i></a>
           <a className="contact-item" href="https://www.instagram.com/qyzenofficiall" target="_blank" rel="noreferrer"><span>◎</span><div><small>Instagram</small><b>@qyzenofficiall</b></div><i>↗</i></a>
-          <div className="contact-item"><span>⌖</span><div><small>Location</small><b>Chennai, Tamil Nadu, India</b></div></div>
-          <div className="map-frame"><iframe title="Map showing Chennai, Tamil Nadu, India" src="https://maps.google.com/maps?q=Chennai%2C%20Tamil%20Nadu%2C%20India&t=&z=11&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+          <a className="contact-item" href="https://www.google.co.in/maps/place/Anna+Nagar,+Chennai,+Tamil+Nadu/@13.0888175,80.1937825,15z/data=!3m1!4b1!4m6!3m5!1s0x3a5264078822719b:0xbda01077b89581e2!8m2!3d13.0849557!4d80.2101342!16zL20vMDcwOWx5?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noreferrer"><span>⌖</span><div><small>Location</small><b>Anna Nagar, Chennai, Tamil Nadu</b></div><i>↗</i></a>
+          <AnnaNagarMap />
         </aside>}
         <div className={`form-panel${standalone ? " form-panel--standalone" : ""}`}>
           <p className="eyebrow">SEND US A MESSAGE</p>
@@ -1361,23 +1361,38 @@ function SelectField({ label, name, options, initialValue = "", placeholder = "S
   return <label className="field"><span>{label}{required && <b> *</b>}</span><select name={name} required={required} defaultValue={options.includes(initialValue) ? initialValue : ""} onChange={onChange}><option value="" disabled>{placeholder}</option>{options.map((option) => <option key={option} value={option}>{option}</option>)}</select></label>;
 }
 
+function AnnaNagarMap() {
+  const tilesX = [23683, 23684, 23685];
+  const tilesY = [15182, 15183];
+  const mapUrl = "https://www.google.co.in/maps/place/Anna+Nagar,+Chennai,+Tamil+Nadu/@13.0888175,80.1937825,15z/data=!3m1!4b1!4m6!3m5!1s0x3a5264078822719b:0xbda01077b89581e2!8m2!3d13.0849557!4d80.2101342!16zL20vMDcwOWx5?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D";
+  // Exact pixel offset of (13.0849557, 80.2101342) within the 768x512 z=15 tile grid: (413px, 250px)
+  return (
+    <a className="map-frame" href={mapUrl} target="_blank" rel="noreferrer" aria-label="Open Anna Nagar, Chennai in Google Maps">
+      <div className="map-tiles" aria-hidden="true">
+        {tilesY.map((ty) =>
+          tilesX.map((tx) => (
+            <img
+              key={`${tx}-${ty}`}
+              src={`https://tile.openstreetmap.org/15/${tx}/${ty}.png`}
+              alt=""
+              loading="lazy"
+              width="256"
+              height="256"
+            />
+          )),
+        )}
+      </div>
+      <span className="map-pin" aria-hidden="true" />
+      <span className="map-badge">Anna Nagar, Chennai · Open Maps ↗</span>
+      <span className="map-attrib">© OpenStreetMap</span>
+    </a>
+  );
+}
+
 function NotFoundPage() {
   return <><PageMeta title="Page not found" description="The page you are looking for could not be found." /><section className="page-intro page-intro--centered not-found"><div className="container"><p className="eyebrow">404 / NOT FOUND</p><h1>That page isn’t here.</h1><p className="page-intro__description">The link may have changed, or the page may no longer be available.</p><Link className="button button--primary" to="/">Return home <span>↗</span></Link></div></section></>;
 }
 
 export default function App() {
-  useEffect(() => {
-    if (typeof window === "undefined") return undefined;
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(() => {
-        loadServicesGallery();
-      }, { timeout: 2000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = window.setTimeout(() => {
-      loadServicesGallery();
-    }, 1200);
-    return () => window.clearTimeout(id);
-  }, []);
   return <SiteLayout />;
 }
